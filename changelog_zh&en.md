@@ -433,5 +433,5 @@
 
 ### Compatibility
 ### 兼容性
-- The maid's Danmaku Battle task uses Touhou Little Maid's Danmaku Attack description and search range. The task appears as “弹幕战” in Simplified Chinese. Maid bullets, lasers, and spell cards respect the maid's attack list and ignore lists. Explicitly hostile entries can be hit. When an owner damages a friendly or neutral mob, all of that owner's maids permanently learn to target its entity type, subject to the attack and ignore lists. The server option `maidDanmakuAttackListOnly` restricts damage to listed types and defaults to off.
-- 女仆模式保留独立名称「弹幕战」，说明和索敌范围沿用车万女仆的「弹幕攻击」。女仆的弹幕、激光和符卡遵循原版攻击名单与忽略名单。名单中明确标为敌对的类型可以被命中。主人主动打伤友好或中立生物后，其名下女仆会永久记住该实体类型，并按攻击名单与忽略名单判断能否攻击所有同类。新增服务端配置 `maidDanmakuAttackListOnly`，开启后仅允许攻击名单内的类型，默认关闭。
+- The maid's Danmaku Battle task uses Touhou Little Maid's Danmaku Attack description and search range. Maid bullets, lasers, and spell cards respect the maid's attack list and ignore lists. Explicitly hostile entries can be hit. When an owner damages a friendly or neutral mob, all of that owner's maids permanently learn to target its entity type, subject to the attack and ignore lists. The server option `maidDanmakuAttackListOnly` restricts damage to listed types and defaults to off.
+- 女仆的弹幕战模式沿用车万女仆「弹幕攻击」的说明和索敌范围。女仆的弹幕、激光和符卡遵循原版攻击名单与忽略名单。名单中明确标为敌对的类型可以被命中。主人主动打伤友好或中立生物后，其名下女仆会永久记住该实体类型，并按攻击名单与忽略名单判断能否攻击所有同类。新增服务端配置 `maidDanmakuAttackListOnly`，开启后仅允许攻击名单内的类型，默认关闭。
