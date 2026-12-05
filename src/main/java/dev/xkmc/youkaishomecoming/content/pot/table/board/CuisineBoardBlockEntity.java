@@ -8,8 +8,8 @@ import dev.xkmc.youkaishomecoming.content.pot.overlay.IHintableBlock;
 import dev.xkmc.youkaishomecoming.content.pot.table.item.TableItem;
 import dev.xkmc.youkaishomecoming.content.pot.table.item.TableItemManager;
 import dev.xkmc.youkaishomecoming.content.item.fluid.SlipBottleItem;
-import dev.xkmc.youkaishomecoming.init.registrate.YHItems;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -18,7 +18,6 @@ import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import vectorwing.farmersdelight.common.crafting.CuttingBoardRecipe;
 import vectorwing.farmersdelight.common.registry.ModRecipeTypes;
 import vectorwing.farmersdelight.common.utility.ItemUtils;
 
@@ -52,17 +51,19 @@ public class CuisineBoardBlockEntity extends BaseBlockEntity implements IHintabl
 				if (!ingredients.get(0).test(item)) continue;
 				if (!recipe.getTool().test(stack)) continue;
 				if (!level.isClientSide()) {
-					int fortune = stack.getEnchantmentLevel(level.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT).getOrThrow(Enchantments.FORTUNE));
-					for (ItemStack drop : recipe.rollResults(level.random, fortune)) {
-						ItemUtils.spawnItemEntity(level, drop.copy(),
+					int fortune = stack.getEnchantmentLevel(level.registryAccess()
+							.lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.FORTUNE));
+					// The rollResults signature changed in Farmer's Delight 1.3.
+					for (var result : recipe.getRollableResults()) {
+						ItemStack drop = result.rollOutput(level.random, fortune);
+						if (drop.isEmpty()) continue;
+						ItemUtils.spawnItemEntity(level, drop,
 								worldPosition.getX() + 0.5F,
 								worldPosition.getY() + 0.2,
 								worldPosition.getZ() + 0.5F,
 								0, 0, 0);
 					}
-					model = null;
-					contents.clear();
-					notifyTile();
+					clear();
 				}
 				return true;
 			}
@@ -142,7 +143,7 @@ public class CuisineBoardBlockEntity extends BaseBlockEntity implements IHintabl
 
 	@Override
 	public List<Ingredient> getHints(Level level, BlockPos pos) {
-		return model.getHints(level);
+		return getModel().getHints(level);
 	}
 
 }

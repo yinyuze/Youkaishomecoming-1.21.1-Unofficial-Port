@@ -41,7 +41,8 @@ public enum YHSake implements IYHSake {
 						ResourceLocation.withDefaultNamespace("block/water_still"),
 						ResourceLocation.withDefaultNamespace("block/water_flow"),
 						(p, s, f) -> new SakeFluidType(p, s, f, this),
-						p -> new SakeFluid(p, this)))
+						p -> SakeFluid.createSource(p, this),
+						p -> SakeFluid.createFlowing(p, this)))
 				.defaultLang().register();
 		item = type.build(GensokyoLegacy.REGISTRATE,
 				p -> new SakeBottleItem(fluid::getSource, p), "sake/", name, 0, 0, tags, effs);

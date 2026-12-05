@@ -161,7 +161,8 @@ public enum YHDrink implements IYHFluidHolder {
 		String name = name().toLowerCase(Locale.ROOT);
 		fluid = BottledFluid.water(name,
 						(p, s, f) -> new YHFluidType(p, s, f, this),
-						p -> new YHFluid(p, this))
+						p -> YHFluid.createSource(p, this),
+						p -> YHFluid.createFlowing(p, this))
 				.defaultLang().register();
 		folder = name.contains("tea") || name.contains("water") ? "drink" :
 				name.contains("juice") || tags.length > 0 && tags[0] == YHTagGen.WINE ? "wine" : "sake";

@@ -39,7 +39,7 @@ public class MaidDanmakuShootTask extends Behavior<EntityMaid> {
             if (!equipped) equipFromBackpack(maid);
         }
         return isDanmakuOrSpell(maid.getMainHandItem())
-                && maid.getSensing().hasLineOfSight(target.get());
+                && maid.getTask() instanceof MaidDanmakuTask task && task.canSee(maid, target.get());
     }
 
     @Override
@@ -47,7 +47,7 @@ public class MaidDanmakuShootTask extends Behavior<EntityMaid> {
         var target = maid.getBrain().getMemory(MemoryModuleType.ATTACK_TARGET);
         if (target.isEmpty()) return false;
         return isDanmakuOrSpell(maid.getMainHandItem())
-                && maid.getSensing().hasLineOfSight(target.get());
+                && maid.getTask() instanceof MaidDanmakuTask task && task.canSee(maid, target.get());
     }
 
     @Override

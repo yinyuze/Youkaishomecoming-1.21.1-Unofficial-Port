@@ -22,6 +22,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.BlockHitResult;
 import vectorwing.farmersdelight.common.Configuration;
+import vectorwing.farmersdelight.common.tag.CommonTags;
+import vectorwing.farmersdelight.common.utility.ItemUtils;
 
 import java.util.List;
 import java.util.function.Supplier;
@@ -60,6 +62,16 @@ public class YHCakeBlock extends CakeBlock {
 				return ItemInteractionResult.SUCCESS;
 			}
 		}
+		if (stack.is(CommonTags.TOOLS_KNIFE)) {
+			if (!level.isClientSide()) {
+				ItemUtils.spawnItemEntity(level, food.get().getDefaultInstance(),
+						pos.getX() + 0.5, pos.getY() + 0.2, pos.getZ() + 0.5,
+						-0.05, 0, 0);
+				removeSlice(level, pos, state, player);
+				level.playSound(null, pos, SoundEvents.WOOL_BREAK, SoundSource.PLAYERS, 0.8F, 0.8F);
+			}
+			return ItemInteractionResult.sidedSuccess(level.isClientSide());
+		}
 		return super.useItemOn(stack, state, level, pos, player, hand, hitResult);
 	}
 
@@ -75,15 +87,19 @@ public class YHCakeBlock extends CakeBlock {
 				}
 			}
 
-			int i = state.getValue(BITES);
 			level.gameEvent(player, GameEvent.EAT, pos);
-			if (i < 6) {
-				level.setBlock(pos, state.setValue(BITES, i + 1), 3);
-			} else {
-				level.removeBlock(pos, false);
-				level.gameEvent(player, GameEvent.BLOCK_DESTROY, pos);
-			}
+			removeSlice(level, pos, state, player);
 			return ItemInteractionResult.SUCCESS;
+		}
+	}
+
+	private void removeSlice(Level level, BlockPos pos, BlockState state, Player player) {
+		int bites = state.getValue(BITES);
+		if (bites < MAX_BITES) {
+			level.setBlockAndUpdate(pos, state.setValue(BITES, bites + 1));
+		} else {
+			level.removeBlock(pos, false);
+			level.gameEvent(player, GameEvent.BLOCK_DESTROY, pos);
 		}
 	}
 

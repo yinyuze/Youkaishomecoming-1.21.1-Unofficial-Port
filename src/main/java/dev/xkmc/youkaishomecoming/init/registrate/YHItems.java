@@ -199,7 +199,7 @@ public class YHItems {
 					.register();
 
 			TARTE_LUNE = new CakeEntry(reg, "tarte_lune", MapColor.COLOR_PURPLE, FoodType.SIMPLE, 4, 0.6f, false);
-			RED_VELVET = new CakeEntry(reg, "red_velvet", MapColor.COLOR_RED, FoodType.SIMPLE, 4, 0.6f, false);
+			RED_VELVET = new CakeEntry(reg, "red_velvet", MapColor.COLOR_RED, FoodType.FLESH, 1, 0.8f, true);
 		}
 
 		CLAY_SAUCER = reg.item("clay_saucer", Item::new).register();

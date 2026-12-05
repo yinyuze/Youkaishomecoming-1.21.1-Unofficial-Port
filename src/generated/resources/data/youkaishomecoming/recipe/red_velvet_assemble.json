@@ -1,14 +1,14 @@
 {
-  "type": "minecraft:crafting_shaped",
+  "type": "minecraft:crafting_shapeless",
   "category": "misc",
-  "key": {
-    "A": {
-      "item": "youkaishomecoming:red_velvet_slice"
-    }
-  },
-  "pattern": [
-    "AA",
-    "AA"
+  "ingredients": [
+    { "item": "youkaishomecoming:red_velvet_slice" },
+    { "item": "youkaishomecoming:red_velvet_slice" },
+    { "item": "youkaishomecoming:red_velvet_slice" },
+    { "item": "youkaishomecoming:red_velvet_slice" },
+    { "item": "youkaishomecoming:red_velvet_slice" },
+    { "item": "youkaishomecoming:red_velvet_slice" },
+    { "item": "youkaishomecoming:red_velvet_slice" }
   ],
   "result": {
     "count": 1,

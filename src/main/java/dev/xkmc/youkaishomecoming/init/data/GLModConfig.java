@@ -23,6 +23,7 @@ public class GLModConfig {
 
         public final ModConfigSpec.BooleanValue curiosSupportEnabled;
         public final ModConfigSpec.BooleanValue disableComposeMechanic;
+        public final ModConfigSpec.BooleanValue enableReputationMechanic;
 
         public final ModConfigSpec.BooleanValue spawnDeer;
         public final ModConfigSpec.BooleanValue spawnBoar;
@@ -48,6 +49,7 @@ public class GLModConfig {
         public final ModConfigSpec.DoubleValue danmakuPlayerPHPDamage;
         public final ModConfigSpec.DoubleValue danmakuHealOnHitTarget;
         public final ModConfigSpec.BooleanValue enableExtraCoolDown;
+        public final ModConfigSpec.BooleanValue maidDanmakuAttackListOnly;
 
         public final ModConfigSpec.IntValue danmakuMaxResource;
         public final ModConfigSpec.IntValue danmakuMaxPower;
@@ -108,6 +110,13 @@ public class GLModConfig {
             }
             builder.pop();
 
+            builder.push("reputation", "Reputation");
+            {
+                enableReputationMechanic = builder.text("Enable the legacy standalone reputation mechanic. When disabled, reputation values are preserved but no longer change, and characters treat players as neutral strangers. Gensokyo Legacy's separate reputation and dialog systems are unaffected")
+                        .define("enableReputationMechanic", false);
+            }
+            builder.pop();
+
             builder.push("suwako_hat", "Suwako Hat");
             {
                 frogEatCountForHat = builder.text("Number of raiders with different types frogs need to eat in front of villager to drop Suwako hat")
@@ -147,6 +156,9 @@ public class GLModConfig {
                 enableExtraCoolDown = builder.text("Extra Damage Cooldown")
                         .comment("Enable extra damage cool down on some youkai")
                         .define("enableExtraCoolDown", true);
+                maidDanmakuAttackListOnly = builder.text("Maid Danmaku Targets Listed Types Only")
+                        .comment("Require an entry in the maid's attack list before her danmaku can damage that entity type.")
+                        .define("maidDanmakuAttackListOnly", false);
                 danmakuMaxResource = builder.text("Max resource (life/bomb) obtainable from danmaku battle")
                         .defineInRange("danmakuMaxResource", 10, 4, 20);
                 danmakuMaxPower = builder.text("Max Power player can obtain from grazing")

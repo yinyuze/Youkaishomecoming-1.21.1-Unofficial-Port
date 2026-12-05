@@ -2,6 +2,7 @@ package dev.xkmc.youkaishomecoming.content.attachment.character;
 
 import dev.xkmc.danmakuapi.init.data.DanmakuDamageTypes;
 import dev.xkmc.youkaishomecoming.content.entity.youkai.YoukaiEntity;
+import dev.xkmc.youkaishomecoming.init.data.GLModConfig;
 import dev.xkmc.l2serial.serialization.marker.SerialClass;
 import dev.xkmc.l2serial.serialization.marker.SerialField;
 import net.minecraft.world.damagesource.DamageSource;
@@ -13,6 +14,8 @@ public class CharacterData {
 	public static final int MAX = 300, MIN = -300;
 
 	public static ReputationState getState(int reputation) {
+		if (!GLModConfig.SERVER.enableReputationMechanic.get())
+			return ReputationState.STRANGER;
 		if (reputation >= 150)
 			return ReputationState.FRIEND;
 		if (reputation >= -50)
@@ -29,12 +32,14 @@ public class CharacterData {
 	public int reputation;
 
 	public void gainReputation(int val, int max) {
+		if (!GLModConfig.SERVER.enableReputationMechanic.get()) return;
 		if (reputation < max) {
 			reputation = Math.min(reputation + val, max);
 		}
 	}
 
 	public void loseReputation(int val, int min) {
+		if (!GLModConfig.SERVER.enableReputationMechanic.get()) return;
 		if (reputation > min) {
 			reputation = Math.max(reputation - val, min);
 		}

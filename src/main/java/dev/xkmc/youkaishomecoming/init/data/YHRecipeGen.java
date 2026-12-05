@@ -1124,12 +1124,6 @@ public class YHRecipeGen {
 					.addInput(Items.BROWN_MUSHROOM)
 					.save(pvd);
 
-			unlock(pvd, new SimpleFermentationBuilder(FluidTags.WATER, YHDrink.SCARLET_TEA, 3600)::unlockedBy, YHTea.BLACK.leaves.get())
-					.addInput(YHTagGen.TEA_BLACK).addInput(YHTagGen.TEA_BLACK)
-					.addInput(Items.ROSE_BUSH).addInput(Items.POPPY)
-					.addInput(YHTagGen.FLESH_FOOD)
-					.save(pvd);
-
 		}
 
 		//if (ModList.get().isLoaded(FruitsDelight.MODID)) {

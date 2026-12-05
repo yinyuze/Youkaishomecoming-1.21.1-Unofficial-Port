@@ -2,6 +2,7 @@ package dev.xkmc.youkaishomecoming.content.entity.characters.rumia;
 
 import dev.xkmc.danmakuapi.init.data.DanmakuDamageTypes;
 import dev.xkmc.danmakuapi.init.registrate.DanmakuItems;
+import dev.xkmc.youkaishomecoming.content.attachment.index.StructureKey;
 import dev.xkmc.youkaishomecoming.content.entity.behavior.combat.YoukaiCombatManager;
 import dev.xkmc.youkaishomecoming.content.entity.behavior.task.combat.YoukaiUpdateTargetTask;
 import dev.xkmc.youkaishomecoming.content.entity.behavior.task.core.TaskBoard;
@@ -19,17 +20,25 @@ import dev.xkmc.youkaishomecoming.init.registrate.GLItems;
 import dev.xkmc.youkaishomecoming.init.registrate.YHEffects;
 import dev.xkmc.l2serial.serialization.marker.SerialClass;
 import dev.xkmc.l2serial.serialization.marker.SerialField;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.Pose;
+import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -43,6 +52,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraft.world.item.trading.MerchantOffers;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.ServerLevelAccessor;
 
 import java.util.Optional;
 import net.tslat.smartbrainlib.api.core.BrainActivityGroup;
@@ -55,6 +65,11 @@ public class RumiaEntity extends SmartYoukaiEntity implements IYoukaiMerchant {
 
     private static final EntityDimensions FALL = EntityDimensions.scalable(1.7f, 0.4f);
     private static final ResourceLocation EXRUMIA = GensokyoLegacy.loc("ex_rumia");
+    private static final ResourceLocation NEST_STRUCTURE = GensokyoLegacy.loc("youkai_nest");
+    private static final int NEST_RADIUS = 8;
+    private static final int NEST_SEARCH_RADIUS = 128;
+    private static final int NEST_SEARCH_CHUNKS = NEST_SEARCH_RADIUS / 16;
+    private long nextNestSearch;
 
     @SerialField
     public final RumiaStateMachine state = new RumiaStateMachine(this);
@@ -69,6 +84,7 @@ public class RumiaEntity extends SmartYoukaiEntity implements IYoukaiMerchant {
     protected void constructTaskBoard(TaskBoard board) {
         super.constructTaskBoard(board);
         board.addExclusive(50, new FollowTemptation<>(), Activity.IDLE, Activity.PLAY, GLBrains.AT_HOME.get());
+        board.addExclusive(110, new RumiaReturnToNestTask(), Activity.IDLE, Activity.PLAY);
         board.addExclusive(0, new RumiaParalyzeGoal(), GLBrains.DOWN.get());
 
         board.addSensor(new ItemTemptingSensor<RumiaEntity>().setRadius(16, 8)
@@ -76,6 +92,76 @@ public class RumiaEntity extends SmartYoukaiEntity implements IYoukaiMerchant {
                 .setScanRate(e -> 20));
 
         board.addPrioritizedActivity(GLBrains.DOWN.get(), GLBrains.MEM_DOWN.get(), -100);
+    }
+
+    @Override
+    public @Nullable SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty,
+                                                   MobSpawnType reason, @Nullable SpawnGroupData data) {
+        if (reason == MobSpawnType.NATURAL || reason == MobSpawnType.STRUCTURE) {
+            restrictTo(blockPosition(), NEST_RADIUS);
+        }
+        return super.finalizeSpawn(level, difficulty, reason, data);
+    }
+
+    @Override
+    public void addAdditionalSaveData(CompoundTag tag) {
+        super.addAdditionalSaveData(tag);
+        if (hasRestriction()) tag.putString("RumiaRestrictionDimension", level().dimension().location().toString());
+    }
+
+    @Override
+    public void readAdditionalSaveData(CompoundTag tag) {
+        super.readAdditionalSaveData(tag);
+        if (tag.contains("RumiaRestrictionDimension", Tag.TAG_STRING) &&
+                !level().dimension().location().toString().equals(tag.getString("RumiaRestrictionDimension"))) {
+            clearRestriction();
+        }
+    }
+
+    @Override
+    protected void customServerAiStep() {
+        if (level() instanceof ServerLevel level) findNearbyNest(level);
+        super.customServerAiStep();
+    }
+
+    boolean shouldReturnToNest() {
+        return hasRestriction() && !isWithinRestriction() && StructureKey.of(this).isEmpty()
+                && getTradingPlayer() == null && !isBlocked() && !isCharged() && !isAggressive()
+                && (getActivity() == Activity.IDLE || getActivity() == Activity.PLAY);
+    }
+
+    private void findNearbyNest(ServerLevel level) {
+        long gameTime = level.getGameTime();
+        if (hasRestriction() || gameTime < nextNestSearch || StructureKey.of(this).isPresent()) return;
+        nextNestSearch = gameTime + 200 + getRandom().nextInt(100);
+        var nest = level.registryAccess().registryOrThrow(Registries.STRUCTURE).get(NEST_STRUCTURE);
+        if (nest == null) return;
+
+        // Inspect already-loaded structure starts. A roaming mob must not force chunk loads.
+        var chunk = chunkPosition();
+        var pos = blockPosition();
+        BlockPos closest = null;
+        double distance = NEST_SEARCH_RADIUS * NEST_SEARCH_RADIUS;
+        for (int x = -NEST_SEARCH_CHUNKS; x <= NEST_SEARCH_CHUNKS; x++) {
+            for (int z = -NEST_SEARCH_CHUNKS; z <= NEST_SEARCH_CHUNKS; z++) {
+                var loaded = level.getChunkSource().getChunkNow(chunk.x + x, chunk.z + z);
+                if (loaded == null) continue;
+                var start = loaded.getStartForStructure(nest);
+                if (start == null || !start.isValid()) continue;
+                var bounds = start.getPieces().getFirst().getBoundingBox();
+                var center = bounds.getCenter().atY(bounds.minY() + 1);
+                double candidateDistance = center.distSqr(pos);
+                if (candidateDistance <= distance) {
+                    closest = center;
+                    distance = candidateDistance;
+                }
+            }
+        }
+        if (closest != null) {
+            restrictTo(closest, NEST_RADIUS);
+            GensokyoLegacy.LOGGER.debug("Rumia at {} bound to a youkai nest at {} in {}",
+                    pos, closest, level.dimension().location());
+        }
     }
 
     @SuppressWarnings({"rawtypes", "unchecked", "unsafe"})

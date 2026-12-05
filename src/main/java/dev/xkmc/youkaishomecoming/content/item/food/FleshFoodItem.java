@@ -1,5 +1,6 @@
 package dev.xkmc.youkaishomecoming.content.item.food;
 
+import dev.xkmc.youkaishomecoming.content.block.food.IEatEffectFood;
 import dev.xkmc.youkaishomecoming.event.ReimuEventHandlers;
 import dev.xkmc.youkaishomecoming.content.item.character.TouhouHatItem;
 import dev.xkmc.youkaishomecoming.init.data.GLLang;
@@ -22,7 +23,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
-public class FleshFoodItem extends YHFoodItem {
+public class FleshFoodItem extends YHFoodItem implements IEatEffectFood {
 
 	public FleshFoodItem(Properties props) {
 		super(props);
@@ -88,7 +89,8 @@ public class FleshFoodItem extends YHFoodItem {
 		return ans;
 	}
 
-	private void consume(Player player) {
+	@Override
+	public void consume(Player player) {
 		if (player.hasEffect(YHEffects.YOUKAIFIED)) {
 			var eff = player.getEffect(YHEffects.YOUKAIFIED);
 			if (eff != null) {

@@ -2,6 +2,7 @@ package dev.xkmc.youkaishomecoming.content.attachment.character;
 
 
 import dev.xkmc.youkaishomecoming.content.entity.youkai.YoukaiEntity;
+import dev.xkmc.youkaishomecoming.init.data.GLModConfig;
 import dev.xkmc.l2core.capability.player.PlayerCapabilityTemplate;
 import dev.xkmc.l2serial.serialization.marker.SerialClass;
 import dev.xkmc.l2serial.serialization.marker.SerialField;
@@ -19,6 +20,7 @@ public class CharacterAttachment extends PlayerCapabilityTemplate<CharacterAttac
 
 	@Override
 	public void tick(Player player) {
+		if (!GLModConfig.SERVER.enableReputationMechanic.get()) return;
 		if (player.level().isClientSide()) {
 			return;
 		}
@@ -44,6 +46,7 @@ public class CharacterAttachment extends PlayerCapabilityTemplate<CharacterAttac
 	}
 
 	public void clearHostility(Player player) {
+		if (!GLModConfig.SERVER.enableReputationMechanic.get()) return;
 		for (var entry : characterData.entrySet()) {
 			var data = entry.getValue();
 			if (data.reputation < 0) {

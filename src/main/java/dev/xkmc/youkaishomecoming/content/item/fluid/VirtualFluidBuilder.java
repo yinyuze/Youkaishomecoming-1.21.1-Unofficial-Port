@@ -12,11 +12,14 @@ public class VirtualFluidBuilder<T extends BaseFlowingFluid, P> extends FluidBui
 
 	public VirtualFluidBuilder(AbstractRegistrate<?> owner, P parent, String name, BuilderCallback callback,
 							   ResourceLocation stillTexture, ResourceLocation flowingTexture,
-							   FluidBuilder.FluidTypeFactory typeFactory, NonNullFunction<BaseFlowingFluid.Properties, T> factory) {
-		super(owner, parent, name, callback, stillTexture, flowingTexture, typeFactory, factory);
-		this.source(factory);
+							   FluidBuilder.FluidTypeFactory typeFactory,
+							   NonNullFunction<BaseFlowingFluid.Properties, T> sourceFactory,
+							   NonNullFunction<BaseFlowingFluid.Properties, T> flowingFactory) {
+		super(owner, parent, name, callback, stillTexture, flowingTexture, typeFactory, flowingFactory);
+		this.source(sourceFactory);
 	}
 
+	@Override
 	public NonNullSupplier<T> asSupplier() {
 		return this::getEntry;
 	}

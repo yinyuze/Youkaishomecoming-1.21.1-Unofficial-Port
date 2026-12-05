@@ -1,0 +1,22 @@
+{
+  "replace": false,
+  "entries": [
+    {
+      "blacklist": [],
+      "whitelist": [
+        "youkaishomecoming:rumia",
+        "youkaishomecoming:hakurei_reimu",
+        "youkaishomecoming:cirno",
+        "youkaishomecoming:yukari_yakumo",
+        "youkaishomecoming:kochiya_sanae",
+        "youkaishomecoming:komeiji_koishi",
+        "youkaishomecoming:remilia_scarlet",
+        "youkaishomecoming:kirisame_marisa",
+        "youkaishomecoming:mystia_lorelei",
+        "youkaishomecoming:sunny_milk",
+        "youkaishomecoming:luna_child",
+        "youkaishomecoming:star_sapphire"
+      ]
+    }
+  ]
+}

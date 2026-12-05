@@ -59,7 +59,7 @@ public class DonationBoxBlockEntity extends LocatedBlockEntity implements IDebug
 		int consumed = 0;
 
 		// reputation gain (requires structure binding)
-		if (key != null) {
+		if (key != null && GLModConfig.SERVER.enableReputationMechanic.get()) {
 			var holder = CharDataHolder.getUnbounded(player, bed.type());
 			int current = holder.data().reputation;
 			int max = CharacterData.MAX;

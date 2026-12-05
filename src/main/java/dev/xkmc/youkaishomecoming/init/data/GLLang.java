@@ -19,6 +19,7 @@ public enum GLLang {
     INFO$ENTITY_UNBOUND("This character is not linked to a bed"),
     INFO$ENTITY_BED("Character's bed is at (%s, %s, %s)", 3),
     INFO$ENTITY_REPUTATION("Your reputation: %s", 1),
+    INFO$ENTITY_REPUTATION_DISABLED("Reputation system disabled"),
     INFO$ENTITY_FEED("Feed cool down: %s", 1),
     INFO$STRUCTURE_SCANNING("Scanning Structure...", 0),
     INFO$STRUCTURE_ABNORMAL("Found %s invalid blocks", 1),

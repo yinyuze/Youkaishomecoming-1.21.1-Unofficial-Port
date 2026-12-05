@@ -49,10 +49,11 @@ public class CakeEntry {
 					.blockstate(this::genPieModels).loot((pvd, block) -> pvd.dropOther(block, item.get()))
 					.item().model((ctx, pvd) -> pvd.generated(ctx, pvd.modLoc("item/feast/" + ctx.getName()))).build().register();
 		} else {
-			item = type.build(reg, "feast/", base + "_cake_slice", nut, sat, new TagKey[0], List.of(effects));
-			var b = reg.block(base + "_cake", p -> new YHCakeBlock(item::get, props))
+			// Keep the IDs used by existing standalone worlds.
+			item = type.build(reg, "feast/", base + "_slice", nut, sat, new TagKey[0], List.of(effects));
+			var b = reg.block(base, p -> new YHCakeBlock(item::get, props))
 					.blockstate(this::genCakeModels).loot((pvd, block) -> pvd.dropOther(block, item.get()))
-					.item().model((ctx, pvd) -> pvd.generated(ctx, pvd.modLoc("item/feast/" + ctx.getName()))).build().register();
+					.item().model((ctx, pvd) -> pvd.generated(ctx, pvd.modLoc("item/feast/" + base + "_cake"))).build().register();
 			block = b;
 			reg.block(base + "_candle_cake",
 							p -> new YHCandleCakeBlock(b, Blocks.CANDLE, props))
@@ -96,22 +97,11 @@ public class CakeEntry {
 	}
 
 	private void genCakeModels(DataGenContext<Block, YHCakeBlock> ctx, RegistrateBlockstateProvider pvd) {
-		BlockModelBuilder[] slice = new BlockModelBuilder[7];
-		slice[0] = genCakeModel(pvd, "cake");
-		for (int i = 1; i <= 6; i++) {
-			slice[i] = genCakeModel(pvd, "cake_slice" + i);
-		}
-		pvd.getVariantBuilder(ctx.getEntry()).forAllStates(e ->
-				ConfiguredModel.builder().modelFile(slice[e.getValue(BlockStateProperties.BITES)]).build());
-	}
-
-	private BlockModelBuilder genCakeModel(RegistrateBlockstateProvider pvd, String model) {
-		return pvd.models().withExistingParent(base + "_" + model, ResourceLocation.withDefaultNamespace("block/" + model))
-				.texture("particle", pvd.modLoc("block/" + base + "_cake_side"))
-				.texture("bottom", pvd.modLoc("block/" + base + "_cake_bottom"))
-				.texture("top", pvd.modLoc("block/" + base + "_cake_top"))
-				.texture("side", pvd.modLoc("block/" + base + "_cake_side"))
-				.texture("inside", pvd.modLoc("block/" + base + "_cake_inner"));
+		pvd.getVariantBuilder(ctx.getEntry()).forAllStates(state -> {
+			int bites = state.getValue(BlockStateProperties.BITES);
+			String model = base + "_cake" + (bites == 0 ? "" : "_slice" + bites);
+			return ConfiguredModel.builder().modelFile(pvd.models().getExistingFile(pvd.modLoc("block/" + model))).build();
+		});
 	}
 
 	private BlockModelBuilder genCandleCakeModel(DataGenContext<Block, YHCandleCakeBlock> ctx, RegistrateBlockstateProvider pvd, String candle, boolean lit) {

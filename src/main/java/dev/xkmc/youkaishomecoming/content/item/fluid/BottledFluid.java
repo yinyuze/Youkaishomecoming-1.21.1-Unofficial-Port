@@ -26,15 +26,19 @@ public class BottledFluid<T extends SakeBottleItem> implements IYHFluidHolder {
 
 	public static <T extends YHFluid> FluidBuilder<T, L2Registrate> virtualFluid(
 			String id, ResourceLocation flow, ResourceLocation still,
-			FluidBuilder.FluidTypeFactory typeFactory, NonNullFunction<BaseFlowingFluid.Properties, T> factory) {
+			FluidBuilder.FluidTypeFactory typeFactory,
+			NonNullFunction<BaseFlowingFluid.Properties, T> sourceFactory,
+			NonNullFunction<BaseFlowingFluid.Properties, T> flowingFactory) {
 		return GensokyoLegacy.REGISTRATE.entry(id, (c) -> new VirtualFluidBuilder<>(
 				GensokyoLegacy.REGISTRATE, GensokyoLegacy.REGISTRATE,
-				id, c, still, flow, typeFactory, factory));
+				id, c, still, flow, typeFactory, sourceFactory, flowingFactory));
 	}
 
 	public static <T extends YHFluid> FluidBuilder<T, L2Registrate> water(
-			String id, FluidBuilder.FluidTypeFactory typeFactory, NonNullFunction<BaseFlowingFluid.Properties, T> factory) {
-		return virtualFluid(id, WATER_FLOW, WATER_STILL, typeFactory, factory);
+			String id, FluidBuilder.FluidTypeFactory typeFactory,
+			NonNullFunction<BaseFlowingFluid.Properties, T> sourceFactory,
+			NonNullFunction<BaseFlowingFluid.Properties, T> flowingFactory) {
+		return virtualFluid(id, WATER_FLOW, WATER_STILL, typeFactory, sourceFactory, flowingFactory);
 	}
 
 	private final String id, path;
@@ -67,7 +71,10 @@ public class BottledFluid<T extends SakeBottleItem> implements IYHFluidHolder {
 		this.id = id;
 		this.path = path;
 
-		fluid = virtualFluid(id, flow, still, (p, s, f) -> new YHFluidType(p, s, f, this), p -> new YHFluid(p, this))
+		fluid = virtualFluid(id, flow, still,
+				(p, s, f) -> new YHFluidType(p, s, f, this),
+				p -> YHFluid.createSource(p, this),
+				p -> YHFluid.createFlowing(p, this))
 				.defaultLang().register();
 
 		item = GensokyoLegacy.REGISTRATE
