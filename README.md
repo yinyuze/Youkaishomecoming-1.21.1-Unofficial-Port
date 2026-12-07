@@ -1,53 +1,74 @@
-# 妖怪们的归家 · Fabric 1.21.1
+# Youkai's Homecoming (Unofficial Fabric Port for 1.21.1)
 
-独立 Fabric 移植开发工程，以 yinyuze 的 NeoForge 4.2.19 为对照。原作及素材来自 lcy0x1 的 [Youkai's Homecoming](https://github.com/Minecraft-LightLand/Youkai-Homecoming)，使用 LGPL-2.1-only，详见 [LICENSE](LICENSE)。
+[![License](https://img.shields.io/badge/license-LGPL--2.1--only-blue.svg)](LICENSE)
+[![Minecraft](https://img.shields.io/badge/Minecraft-1.21.1-green.svg)](https://www.minecraft.net/)
+[![Fabric Loader](https://img.shields.io/badge/Fabric_Loader-0.19.3%2B-orange.svg)](https://fabricmc.net/)
 
-Fabric 模组版本为 `1.0.14`，安装包为 `youkaishomecoming-fabric-1.0.14.jar`。
+An **unofficial Fabric port** of [Youkai's Homecoming](https://www.curseforge.com/minecraft/mc-mods/youkais-homecoming) for Minecraft 1.21.1, maintained by **yinyuze**. It is based on the same [unofficial NeoForge port](https://github.com/yinyuze/Youkaishomecoming-1.21.1-Unofficial-Port/tree/main) and includes Japanese cooking and brewing, Touhou characters, and danmaku combat.
 
-原作署名、许可和构建源码见 [NOTICE.md](NOTICE.md)。
+- [CurseForge](https://www.curseforge.com/minecraft/mc-mods/youkais-homecoming-unofficial-port) · [Modrinth](https://modrinth.com/mod/youkaishomecoming-unofficial-port)
+- Changelog ([English](changelog.md) · [Simplified Chinese](changelog_zh.md) · [Bilingual](changelog_zh%26en.md))
 
-## 旧存档
+---
 
-先备份原世界，再把副本交给 Fabric 打开。归家的旧弹幕 ID 会转换成 Fabric ID。已验证 NeoForge 4.2.17 副本中的弹幕数量、露米娅声望、发酵罐流体及巢穴。其他模组独有的数据需要对应的 Fabric 版本。测试中确认 NeoForge 农夫乐事的竹篮会丢失，建议在拷贝前先取出其中的物品。原版自定义符卡的编辑参数、旧配方书记录和第三方模组附件尚无迁移保证。
+## Attribution
 
-## 饰品槽位
+Original mod by **lcy0x1** and the [upstream contributors](https://github.com/Minecraft-LightLand/Youkai-Homecoming). This mod is a fan work based on Touhou Project by ZUN / Team Shanghai Alice. See [NOTICE.md](NOTICE.md) for attribution, bundled library credits, and the source tag for the release.
 
-支持 Accessories 和 Emi 的 Trinkets 3.10.0，均为可选联动。联机使用 Trinkets 时，客户端和服务端都需安装对应的 Fabric 1.21.1 版本。发带、帽子和山茶花使用帽子槽，琪露诺的翅膀使用背部槽。
+## What's Included
 
-服务端配置 `accessoriesSupportEnabled` 默认开启，同时控制两套饰品槽位的装备效果。两套饰品模组同时安装时，同款物品的额外饰品槽效果只计算一次，原版盔甲槽仍可独立计入。开发环境可用 `gradlew.bat runClient -PwithTrinkets` 启用 Trinkets。
+- **Food and cooking** with stockpots, steamers, kettles, moka pots, cuisine boards, drying racks, and fermentation tanks.
+- **Touhou characters** including Reimu, Cirno, Rumia, Marisa, and Yukari, with character-specific behavior, trades, equipment, and encounters.
+- **Danmaku combat** with nine bullet shapes, two types of laser, nine character spell cards, and two configurable spell cards. Sneak and right-click while holding a custom spell card to edit its settings.
+- **Youkaification and accessories** including flesh and blood mechanics, graze and power mechanics, character hats, hairbands, and Cirno's Wings.
+- **World generation** including the Hakurei Shrine, youkai nests, Cirno's nest, crops, and wildlife. TerraBlender enables custom biome generation.
 
-## 构建和测试
+## Installation
 
-需要 Java 21 和 Minecraft 1.21.1。农夫乐事 Refabricated 是硬依赖，开发构建会自动从 Modrinth 获取用于验收的 3.2.4。Windows 上运行 `gradlew.bat build` 校验构建，产物在 `build/libs`。使用 `gradlew.bat runClient` 进入开发客户端，或用 `gradlew.bat runGameTest` 运行服务端弹幕、作物及食物测试。发布 JAR 可安装在独立 Fabric 客户端和服务端。两端都需要 Fabric API 和农夫乐事 Refabricated。发布包内置 GeckoLib 4.8.2，用于魔理沙的原始模型和动画。开发实例位于本工程的 `run` 目录。
+Choose the **Fabric 1.21.1** file in CurseForge or Modrinth. Install it and the required dependencies on both the client and server for multiplayer.
 
-创造模式提供「妖怪们的弹幕」创造标签页和灵梦的梦想天生符卡。手持符卡瞄准可见的活体并右键（生存模式消耗一枚红色环玉弹幕，可在创造标签页领取测试），能看到圆形弹幕扩张、收束和追击三个阶段。弹幕由服务端处理碰撞与伤害，客户端渲染三个阶段的颜色。
+- Minecraft Java Edition **1.21.1** and **Java 21**
+- **Fabric Loader 0.19.3 or newer**
+- [**Fabric API**](https://modrinth.com/mod/fabric-api)
+- [**Farmer's Delight Refabricated**](https://modrinth.com/mod/farmers-delight-refabricated) **3.2.4 or newer for Minecraft 1.21.1**
 
-Fabric 版已接入九张角色符卡、两张自定义符卡、九种形状的普通弹幕和两种激光。潜行并手持自定义符卡右键可编辑参数。完整移植范围和每项道具的验收状态见 [移植计划](PORTING.md)。
+The release JAR includes GeckoLib 4.8.2 for Marisa's model and animations.
 
-创造模式还提供「妖怪们的归家 - 作物」和「妖怪们的归家 - 食物和原料」标签页。豆荚用刀在砧板上处理可得到黄豆，原版冰用镐处理可切成冰块。砧板配方使用农夫乐事 Refabricated。
+## Mod Compatibility
 
-「厨具和工具」标签页内可找到晒干架。使用切石机将竹块制成晒干架，在白天的露天位置放置海带、树苗或腐肉可晒制。野生咖啡树生成在丛林，咖啡果取种及熟豆研磨使用 Refabricated 的砧板。
+- **Accessories and Trinkets** provide optional equipment slots. Hats, hairbands, and camellias use a head accessory slot. Cirno's Wings use a back slot. For multiplayer with Trinkets, install it on both the client and server.
+- **Touhou Little Maid: Orihime** enables the Danmaku Battle task and additional character models.
+- **JEI and EMI** display recipes for the mod's cooking and brewing equipment.
+- **TerraBlender** enables the mod's custom biomes in newly generated Overworld terrain.
 
-蒸锅、蒸笼和蒸笼盖也在「厨具和工具」标签页。把蒸锅放在热源上，用水桶加水，再叠放蒸笼。将土豆放进蒸笼，盖盖可加速出锅。瞄准蒸锅可查看右侧提示，潜行时可查看同一方块内各层食材。客户端配置中的 `infoAlpha` 控制提示框背景不透明度，默认 0.5。
+The server option `accessoriesSupportEnabled` controls equipment effects from both accessory integrations and defaults to enabled. With both installed, matching items in accessory slots count once. The vanilla armor slot is evaluated independently.
 
-摩卡壶可在热源上冲泡咖啡。单格咖啡粉可冲泡意式浓缩，冲好后可在瓶槽放入玻璃瓶，也可手持空瓶对着壶右键取出。奶油用农夫乐事 Refabricated 的烹饪锅制作。
+## Migrating a NeoForge World
 
-茶壶可用水桶或水瓶加水。将茶壶置于热源上，放入四朵矢车菊，瞄准茶壶查看加热和煮制进度。煮好后手持玻璃瓶右键装瓶。空手潜行右键可清出原料，空手左键可连同壶内液体搬运。
+Back up the original world and open a copy in Fabric first. The port converts older Youkai's Homecoming danmaku item IDs to their Fabric equivalents. Migration testing with a NeoForge 4.2.17 world verified danmaku stack sizes, Rumia's reputation, fermentation tank fluids, and nests.
 
-将干海带、熟米饭和胡萝卜依次右键放到料理台上，用空手右键把海带卷卷起，再用刀右键切成三片。瞄准料理台可查看「下一步」提示。发酵桶空手右键开盖，倒入一桶水和四颗黄豆，再空手右键合盖。发酵完成后桶会自动打开，手持玻璃瓶右键即可装酱油。
+Empty any Farmer's Delight bamboo baskets before copying the world. Their NeoForge blocks were lost during migration testing. Custom spell card settings, recipe book progress, and data from other mods may require separate migration.
 
-玻璃可在切石机做成空大瓶。一只空大瓶和四瓶酱油或蛋黄酱可合成相应的大瓶装调味料。手持大瓶在料理台上添加调味料，每次消耗一小份。满瓶可潜行右键摆放，同种可叠到四瓶，左键取回一瓶。
+## Building from Source
 
-针叶林可找到野生黄瓜。果实可合成种子，种在耕地后，给幼苗和上方两格接上农夫乐事的绳子。各节成熟后可分别右键采收。黄瓜可在砧板切成黄瓜丝，也可用矮篮收纳整根黄瓜。
+Use **JDK 21** and the included Gradle wrapper.
 
-在料理台依次右键放上竹子和生米，空手右键合上竹筒，再右键取出。将生竹筒粥放入加水加热的蒸笼并盖盖，熟后取出可直接吃，也可潜行放下再空手右键食用。
+```bash
+git clone --branch fabric/1.21.1 https://github.com/yinyuze/Youkaishomecoming-1.21.1-Unofficial-Port.git
+cd Youkaishomecoming-1.21.1-Unofficial-Port
+./gradlew build
+```
 
-开发测试世界可用 `/effect give @s youkaishomecoming:youkaified 600` 验证妖怪化后的擦弹与火力 HUD。灵梦的大蝴蝶结可在「妖怪们的弹幕」创造标签页取得。在开发实例的 `config/youkaishomecoming-server.properties` 将 `reimuHairbandFlightEnable` 改为 `false` 并重启服务端，可关闭佩戴时的创造模式飞行。
+On Windows, run `gradlew.bat build`. Build artifacts are written to `build/libs/`.
 
-使用 `gradlew.bat runGameTest -PdanmakuBenchmark` 可测量 2,000 发弹幕在专用测试服务端的 tick 时间。结果位于 `run/gametest/logs/latest.log`。
+- `./gradlew runClient` starts the development client. Add `-PwithTrinkets` to test Trinkets integration.
+- `./gradlew runGameTest` runs the dedicated-server regression tests. Add `-PdanmakuBenchmark` to include the 2,000-projectile benchmark. Results are written to `run/gametest/logs/latest.log`.
+- See the [porting notes](PORTING.md) for the implementation and verification history.
 
-开发实例的服务端配置还可调整擦弹倍率、初始资源、火力和资源上限、失误火力损失、Bomb 与残机保护时间。客户端通过 `powerInfoXAnchor`、`powerInfoYAnchor`、`powerInfoXOffset` 和 `powerInfoYOffset` 调整火力 HUD。
+## Reporting Issues
 
-开发实例的 `config/youkaishomecoming-server.properties` 可调整 `playerDanmakuCooldown`、`playerLaserCooldown`、`playerSpellCooldown` 和 `playerLaserDuration`，单位为 tick。笔形激光使用普通弹幕冷却。客户端的 `config/youkaishomecoming-client.properties` 可调整激光加色光晕、反向外层与透明度。配置在对应的客户端或服务端重启后生效。
+Report port-specific bugs on the [GitHub issue tracker](https://github.com/yinyuze/Youkaishomecoming-1.21.1-Unofficial-Port/issues). Include the loader, mod version, and a log or crash report if available. For bugs that also occur in the original 1.20.1 mod, use the [upstream issue tracker](https://github.com/Minecraft-LightLand/Youkai-Homecoming/issues).
 
-服务端还可调整自定义符卡的 `customSpellMaxDuration`、`ringSpellDanmakuPerItemCost` 和 `homingSpellDanmakuPerItemCost`，默认值分别为 60、32 和 8。玩家加入后会收到当前服务端的时长和耗弹规则。客户端的普通弹幕淡出设置为 `selfDanmakuFading`、`farDanmakuFading`、`fadingStart` 和 `fadingEnd`。
+## License
+
+This port is licensed under **LGPL-2.1-only**. See [LICENSE](LICENSE) for the full text.
