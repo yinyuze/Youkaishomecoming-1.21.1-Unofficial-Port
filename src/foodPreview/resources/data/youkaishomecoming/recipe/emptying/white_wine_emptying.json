@@ -1,0 +1,25 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "create"
+      ]
+    }
+  ],
+  "type": "create:emptying",
+  "ingredients": [
+    {
+      "item": "youkaishomecoming:white_wine"
+    }
+  ],
+  "results": [
+    {
+      "fluid": "youkaishomecoming:white_wine",
+      "amount": 20250
+    },
+    {
+      "id": "minecraft:glass_bottle"
+    }
+  ]
+}

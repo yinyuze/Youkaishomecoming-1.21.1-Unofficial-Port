@@ -1,0 +1,12 @@
+{
+  "parent": "youkaishomecoming:custom/utensil/steamer_rack_0",
+  "textures": {
+    "bottom": "youkaishomecoming:block/utensil/steamer_rack_bottom",
+    "inside": "youkaishomecoming:block/utensil/steamer_rack_inside",
+    "outside": "youkaishomecoming:block/utensil/steamer_rack_outside",
+    "particle": "youkaishomecoming:block/utensil/steamer_rack_top",
+    "rim": "youkaishomecoming:block/utensil/steamer_rack_rim",
+    "side": "youkaishomecoming:block/utensil/steamer_rack_side",
+    "top": "youkaishomecoming:block/utensil/steamer_rack_top"
+  }
+}

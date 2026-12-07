@@ -1,0 +1,12 @@
+{
+  "values": [
+    "minecraft:dark_forest",
+    "#minecraft:is_jungle",
+    "minecraft:swamp",
+    "minecraft:mangrove_swamp",
+    {
+      "id": "#youkaishomecoming:youkai_biomes",
+      "required": false
+    }
+  ]
+}

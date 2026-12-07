@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft:campfires",
+    "#minecraft:fire",
+    "minecraft:lava",
+    "minecraft:magma_block",
+    "minecraft:lava_cauldron",
+    {
+      "id": "farmersdelight:stove",
+      "required": false
+    }
+  ]
+}

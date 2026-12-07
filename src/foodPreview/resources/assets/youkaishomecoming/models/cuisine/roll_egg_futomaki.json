@@ -1,0 +1,7 @@
+{
+  "parent": "youkaishomecoming:table/roll/futomaki",
+  "textures": {
+    "kelp": "youkaishomecoming:block/table/roll_kelp",
+    "content": "youkaishomecoming:block/table/roll/egg_futomaki"
+  }
+}

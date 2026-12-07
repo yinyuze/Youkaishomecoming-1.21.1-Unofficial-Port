@@ -1,0 +1,53 @@
+{
+  "type": "youkaishomecoming:simple_fermentation",
+  "ingredients": [
+    {
+      "tag": "youkaishomecoming:soybean"
+    },
+    {
+      "tag": "youkaishomecoming:soybean"
+    },
+    {
+      "tag": "youkaishomecoming:soybean"
+    },
+    {
+      "tag": "youkaishomecoming:soybean"
+    },
+    {
+      "tag": "youkaishomecoming:soybean"
+    },
+    {
+      "tag": "youkaishomecoming:soybean"
+    },
+    {
+      "item": "farmersdelight:straw"
+    }
+  ],
+  "results": [
+    {
+      "id": "youkaishomecoming:nattou",
+      "count": 1
+    },
+    {
+      "id": "youkaishomecoming:nattou",
+      "count": 1
+    },
+    {
+      "id": "youkaishomecoming:nattou",
+      "count": 1
+    },
+    {
+      "id": "youkaishomecoming:nattou",
+      "count": 1
+    },
+    {
+      "id": "youkaishomecoming:nattou",
+      "count": 1
+    },
+    {
+      "id": "youkaishomecoming:nattou",
+      "count": 1
+    }
+  ],
+  "time": 1800
+}

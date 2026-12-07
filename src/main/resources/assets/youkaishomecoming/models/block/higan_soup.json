@@ -1,8 +1,0 @@
-{
-  "parent": "youkaishomecoming:custom/bowl/iron/higan_soup",
-  "render_type": "minecraft:cutout",
-  "textures": {
-    "base": "youkaishomecoming:block/bowl/iron/higan_soup",
-    "bowl": "youkaishomecoming:block/bowl/iron/iron_bowl"
-  }
-}

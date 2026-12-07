@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_brown_pencil": {
+      "conditions": {
+        "items": [
+          {
+            "items": "youkaishomecoming:brown_pencil"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "youkaishomecoming:danmaku/brown_pencil"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_brown_pencil"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "youkaishomecoming:danmaku/brown_pencil"
+    ]
+  }
+}

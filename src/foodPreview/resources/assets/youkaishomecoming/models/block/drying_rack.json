@@ -1,0 +1,6 @@
+{
+  "parent": "youkaishomecoming:custom/drying_rack",
+  "textures": {
+    "rack": "youkaishomecoming:block/drying_rack"
+  }
+}

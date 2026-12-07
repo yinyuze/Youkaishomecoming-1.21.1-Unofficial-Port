@@ -1,0 +1,22 @@
+{
+  "type": "youkaishomecoming:steaming",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 0.0,
+  "ingredient": {
+    "tag": "c:foods/dough"
+  },
+  "result": {
+    "count": 1,
+    "id": "youkaishomecoming:mantou"
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:tags_populated",
+      "registry": "minecraft:item",
+      "values": [
+        "c:foods/dough"
+      ]
+    }
+  ]
+}

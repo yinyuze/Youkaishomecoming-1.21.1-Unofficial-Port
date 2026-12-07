@@ -1,0 +1,6 @@
+{
+  "parent": "youkaishomecoming:table/gunkan/top_0",
+  "textures": {
+    "top": "youkaishomecoming:block/table/gunkan/top/nattou"
+  }
+}

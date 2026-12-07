@@ -1,0 +1,27 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "create"
+      ]
+    }
+  ],
+  "type": "create:filling",
+  "ingredients": [
+    {
+      "fluid": "youkaishomecoming:burgundy",
+      "amount": 81000
+    },
+    {
+      "fabric:type": "youkaishomecoming:flask_volume",
+      "item": "youkaishomecoming:sake_bottle",
+      "filled": false
+    }
+  ],
+  "results": [
+    {
+      "id": "youkaishomecoming:burgundy_bottle"
+    }
+  ]
+}

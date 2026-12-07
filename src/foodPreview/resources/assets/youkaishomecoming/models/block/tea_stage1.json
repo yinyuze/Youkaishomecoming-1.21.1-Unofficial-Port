@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "youkaishomecoming:block/plants/tea/tea_stage1"
+  }
+}

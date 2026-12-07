@@ -1,0 +1,33 @@
+{
+  "type": "youkaishomecoming:simple_fermentation",
+  "ingredients": [
+    {
+      "tag": "c:crops/rice"
+    },
+    {
+      "tag": "c:crops/rice"
+    },
+    {
+      "tag": "c:crops/rice"
+    },
+    {
+      "item": "youkaishomecoming:lime_circle_danmaku"
+    },
+    {
+      "item": "minecraft:dandelion"
+    },
+    {
+      "tag": "c:tea_leaves/green"
+    },
+    {
+      "item": "youkaishomecoming:matcha"
+    }
+  ],
+  "inputFluidTag": "minecraft:water",
+  "outputFluid": {
+    "amount": 1000,
+    "id": "youkaishomecoming:wind_priestesses"
+  },
+  "results": [],
+  "time": 3600
+}

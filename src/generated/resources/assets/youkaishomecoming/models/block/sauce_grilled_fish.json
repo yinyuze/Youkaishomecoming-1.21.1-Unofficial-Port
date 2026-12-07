@@ -1,8 +1,0 @@
-{
-  "parent": "youkaishomecoming:custom/saucer_sauce_grilled_fish",
-  "render_type": "minecraft:cutout",
-  "textures": {
-    "base": "youkaishomecoming:block/sauce_grilled_fish",
-    "particle": "youkaishomecoming:block/sauce_grilled_fish"
-  }
-}

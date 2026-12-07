@@ -1,21 +1,7 @@
 {
-	"required": true,
-	"priority": 1000,
-	"package": "dev.xkmc.youkaishomecoming.mixin",
-	"compatibilityLevel": "JAVA_21",
-	"mixins": [
-		"AddItemModifierAccessor",
-		"AddLootTableModifierAccessor",
-		"CookingPotRecipeAccessor",
-		"FrogAttackablesSensorMixin",
-		"LivingEntityMixin",
-		"RandomizableContainerBlockEntityMixin",
-		"ShootTongueMixin"
-	],
-	"client": [
-	],
-	"injectors": {
-		"defaultRequire": 1
-	},
-	"minVersion": "0.8"
+  "required": true,
+  "package": "dev.xkmc.youkaishomecoming.fabric.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["ItemStackMixin", "LivingEntityCoffeeMixin", "PhantomSpawnerCoffeeMixin", "LunarVibrationMixin", "LampreyFishingMixin", "MilkBucketMixin", "LivingEntityUnconsciousMixin", "RumiaShieldMixin", "FleshWitnessMixin", "CharacterReputationDamageMixin", "LegacyReputationMixin", "FrogHatSensorMixin", "FrogHatTongueMixin", "CreateHarvesterMixin"],
+  "injectors": {"defaultRequire": 1}
 }

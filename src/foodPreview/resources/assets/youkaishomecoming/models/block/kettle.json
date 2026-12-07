@@ -1,0 +1,6 @@
+{
+  "parent": "youkaishomecoming:custom/utensil/kettle",
+  "textures": {
+    "kettle": "youkaishomecoming:block/utensil/kettle"
+  }
+}

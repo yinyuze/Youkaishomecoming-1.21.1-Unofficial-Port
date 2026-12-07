@@ -1,0 +1,7 @@
+{
+  "values": [
+    "#minecraft:is_forest",
+    "#minecraft:is_taiga",
+    {"id": "#youkaishomecoming:youkai_biomes", "required": false}
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "parent": "youkaishomecoming:custom/saucer_pastitsio",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "base": "youkaishomecoming:block/dish/pastitsio_base",
+    "ceramic": "youkaishomecoming:block/dish/ceramic",
+    "detail": "youkaishomecoming:block/dish/pastitsio_detail",
+    "particle": "youkaishomecoming:block/dish/ceramic",
+    "sake": "youkaishomecoming:block/saucer_sake",
+    "extra": "youkaishomecoming:block/pastitsio_extra"
+  }
+}

@@ -1,9 +1,0 @@
-{
-  "parent": "youkaishomecoming:custom/saucer_2",
-  "render_type": "minecraft:cutout",
-  "textures": {
-    "particle": "youkaishomecoming:block/saucer_plate",
-    "plate": "youkaishomecoming:block/saucer_plate",
-    "sake": "youkaishomecoming:block/saucer_sake"
-  }
-}

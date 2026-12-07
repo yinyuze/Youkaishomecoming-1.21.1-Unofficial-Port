@@ -1,8 +1,0 @@
-{
-  "parent": "youkaishomecoming:custom/bowl/wood/wood_bowl",
-  "render_type": "minecraft:cutout",
-  "textures": {
-    "base": "youkaishomecoming:block/bowl/wood/wood_bowl",
-    "bowl": "youkaishomecoming:block/bowl/wood/wood_bowl"
-  }
-}

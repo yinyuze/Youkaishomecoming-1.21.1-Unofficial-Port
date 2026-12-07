@@ -1,0 +1,10 @@
+{
+  "parent": "youkaishomecoming:custom/utensil/fermentation_tank",
+  "textures": {
+    "bottom": "youkaishomecoming:block/utensil/fermentation_tank_bottom",
+    "inside": "youkaishomecoming:block/utensil/fermentation_tank_inside",
+    "lid": "youkaishomecoming:block/utensil/fermentation_tank_lid",
+    "side": "youkaishomecoming:block/utensil/fermentation_tank_side",
+    "top": "youkaishomecoming:block/utensil/fermentation_tank_top"
+  }
+}

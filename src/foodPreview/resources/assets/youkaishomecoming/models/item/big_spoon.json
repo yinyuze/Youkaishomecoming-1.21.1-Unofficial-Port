@@ -1,0 +1,8 @@
+{
+  "parent": "youkaishomecoming:custom/big_spoon",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "youkaishomecoming:block/bowl/stock/stockpot_parts",
+    "parts": "youkaishomecoming:block/bowl/stock/stockpot_parts"
+  }
+}

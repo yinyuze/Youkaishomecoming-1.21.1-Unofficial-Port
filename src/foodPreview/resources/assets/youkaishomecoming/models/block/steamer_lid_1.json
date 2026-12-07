@@ -1,0 +1,7 @@
+{
+  "parent": "youkaishomecoming:custom/utensil/steamer_lid_1",
+  "textures": {
+    "handle": "youkaishomecoming:block/utensil/steamer_lid_handle",
+    "lid": "youkaishomecoming:block/utensil/steamer_lid"
+  }
+}

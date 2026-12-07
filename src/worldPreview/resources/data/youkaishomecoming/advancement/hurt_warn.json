@@ -1,0 +1,12 @@
+{
+  "criteria": {
+    "hurt_warn": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hurt_warn"
+    ]
+  ]
+}

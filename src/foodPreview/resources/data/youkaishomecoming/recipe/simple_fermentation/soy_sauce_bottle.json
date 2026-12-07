@@ -1,0 +1,24 @@
+{
+  "type": "youkaishomecoming:simple_fermentation",
+  "ingredients": [
+    {
+      "tag": "youkaishomecoming:soybean"
+    },
+    {
+      "tag": "youkaishomecoming:soybean"
+    },
+    {
+      "tag": "youkaishomecoming:soybean"
+    },
+    {
+      "tag": "youkaishomecoming:soybean"
+    }
+  ],
+  "inputFluidTag": "minecraft:water",
+  "outputFluid": {
+    "amount": 1000,
+    "id": "youkaishomecoming:soy_sauce"
+  },
+  "results": [],
+  "time": 1800
+}

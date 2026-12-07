@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/outer_stairs",
-  "textures": {
-    "bottom": "youkaishomecoming:block/sikkui/brown_sikkui",
-    "side": "youkaishomecoming:block/sikkui/brown_sikkui",
-    "top": "youkaishomecoming:block/sikkui/brown_sikkui"
-  }
-}

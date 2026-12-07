@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/inner_stairs",
-  "textures": {
-    "bottom": "youkaishomecoming:block/ice_bricks",
-    "side": "youkaishomecoming:block/ice_bricks",
-    "top": "youkaishomecoming:block/ice_bricks"
-  }
-}

@@ -1,0 +1,6 @@
+{
+  "parent": "youkaishomecoming:table/fixed/kelp",
+  "textures": {
+    "kelp": "youkaishomecoming:block/table/kelp"
+  }
+}

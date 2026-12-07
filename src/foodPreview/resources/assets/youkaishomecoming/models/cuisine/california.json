@@ -1,0 +1,7 @@
+{
+  "parent": "youkaishomecoming:table/open_california/base",
+  "textures": {
+    "rice": "youkaishomecoming:block/table/rice",
+    "kelp": "youkaishomecoming:block/table/kelp"
+  }
+}

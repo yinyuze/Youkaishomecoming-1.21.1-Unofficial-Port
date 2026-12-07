@@ -1,0 +1,7 @@
+{
+  "criteria": {
+    "koishi_ring": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "youkaishomecoming_gametest",
+  "version": "1.0.0",
+  "name": "Youkai's Homecoming Game Tests",
+  "environment": "server",
+  "mixins": ["youkaishomecoming.gametest.mixins.json"],
+  "entrypoints": {
+    "fabric-gametest": [
+      "dev.xkmc.youkaishomecoming.fabric.test.DanmakuGameTests",
+      "dev.xkmc.youkaishomecoming.fabric.test.FoodGameTests",
+      "dev.xkmc.youkaishomecoming.fabric.test.WorldGameTests",
+      "dev.xkmc.youkaishomecoming.fabric.test.CharacterGameTests",
+      "dev.xkmc.youkaishomecoming.fabric.RolePlayGameTests",
+      "dev.xkmc.youkaishomecoming.fabric.CompatibilityGameTests",
+      "dev.xkmc.youkaishomecoming.fabric.DeviceCompatibilityGameTests",
+      "dev.xkmc.youkaishomecoming.fabric.test.TransformationGameTests",
+      "dev.xkmc.youkaishomecoming.fabric.test.NestNavigationGameTests"
+    ]
+  },
+  "depends": {
+    "youkaishomecoming": "*",
+    "fabric-gametest-api-v1": "*"
+  }
+}
+

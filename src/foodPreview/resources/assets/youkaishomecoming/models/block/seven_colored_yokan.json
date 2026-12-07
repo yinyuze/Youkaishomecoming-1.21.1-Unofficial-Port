@@ -1,0 +1,12 @@
+{
+  "parent": "youkaishomecoming:custom/saucer_seven_colored_yokan",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "base": "youkaishomecoming:block/dish/seven_colored_yokan_base",
+    "ceramic": "youkaishomecoming:block/dish/ceramic",
+    "detail": "youkaishomecoming:block/dish/seven_colored_yokan_detail",
+    "particle": "youkaishomecoming:block/dish/ceramic",
+    "extra": "youkaishomecoming:block/seven_colored_yokan_extra",
+    "sake": "youkaishomecoming:block/saucer_sake"
+  }
+}

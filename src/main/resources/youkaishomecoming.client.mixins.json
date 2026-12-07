@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "dev.xkmc.youkaishomecoming.fabric.client.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["SpellTargetGlowMixin", "DrunkViewMixin", "DrunkInputMixin"],
+  "injectors": {"defaultRequire": 1}
+}

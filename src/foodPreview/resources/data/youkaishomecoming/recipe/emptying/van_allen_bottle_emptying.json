@@ -1,0 +1,26 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "create"
+      ]
+    }
+  ],
+  "type": "create:emptying",
+  "ingredients": [
+    {
+      "fabric:type": "youkaishomecoming:flask_volume",
+      "item": "youkaishomecoming:van_allen_bottle"
+    }
+  ],
+  "results": [
+    {
+      "fluid": "youkaishomecoming:van_allen",
+      "amount": 81000
+    },
+    {
+      "id": "youkaishomecoming:sake_bottle"
+    }
+  ]
+}

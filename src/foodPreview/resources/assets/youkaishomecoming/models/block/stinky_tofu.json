@@ -1,0 +1,12 @@
+{
+  "parent": "youkaishomecoming:custom/saucer_stinky_tofu",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "base": "youkaishomecoming:block/dish/stinky_tofu_base",
+    "ceramic": "youkaishomecoming:block/dish/ceramic",
+    "detail": "youkaishomecoming:block/dish/stinky_tofu_detail",
+    "particle": "youkaishomecoming:block/dish/ceramic",
+    "sake": "youkaishomecoming:block/saucer_sake",
+    "extra": "youkaishomecoming:block/stinky_tofu_extra"
+  }
+}

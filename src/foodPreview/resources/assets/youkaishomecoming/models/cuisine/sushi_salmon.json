@@ -1,0 +1,6 @@
+{
+  "parent": "youkaishomecoming:table/sushi/top_0",
+  "textures": {
+    "top": "youkaishomecoming:block/table/sushi/top/salmon"
+  }
+}

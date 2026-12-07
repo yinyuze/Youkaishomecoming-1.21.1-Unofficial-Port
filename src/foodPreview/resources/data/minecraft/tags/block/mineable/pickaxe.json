@@ -1,0 +1,25 @@
+{
+  "replace": false,
+  "values": [
+    "youkaishomecoming:steamer_pot",
+    "youkaishomecoming:moka_pot",
+    "youkaishomecoming:moka_kit",
+    "youkaishomecoming:kettle",
+    "youkaishomecoming:small_iron_pot",
+    "youkaishomecoming:short_iron_pot",
+    "youkaishomecoming:stockpot",
+    "youkaishomecoming:cooking_small_iron_pot",
+    "youkaishomecoming:cooking_short_iron_pot",
+    "youkaishomecoming:cooking_stockpot",
+    "youkaishomecoming:pot_of_cod_stew",
+    "youkaishomecoming:pot_of_miso_soup",
+    "youkaishomecoming:pot_of_seafood_miso_soup",
+    "youkaishomecoming:pot_of_mushroom_soup",
+    "youkaishomecoming:pot_of_potato_soup",
+    "youkaishomecoming:pot_of_borscht",
+    "youkaishomecoming:higan_soup",
+    "youkaishomecoming:mushroom_soup",
+    "youkaishomecoming:potato_soup",
+    "youkaishomecoming:borscht"
+  ]
+}

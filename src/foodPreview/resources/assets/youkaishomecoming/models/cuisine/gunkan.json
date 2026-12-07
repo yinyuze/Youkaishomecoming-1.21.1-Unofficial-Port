@@ -1,0 +1,7 @@
+{
+  "parent": "youkaishomecoming:table/gunkan/base",
+  "textures": {
+    "rice": "youkaishomecoming:block/table/rice",
+    "kelp": "youkaishomecoming:block/table/kelp"
+  }
+}

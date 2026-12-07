@@ -1,8 +1,0 @@
-{
-  "parent": "youkaishomecoming:custom/bowl/iron/signature_mushroom_stew",
-  "render_type": "minecraft:cutout",
-  "textures": {
-    "base": "youkaishomecoming:block/bowl/iron/signature_mushroom_stew",
-    "bowl": "youkaishomecoming:block/bowl/iron/iron_bowl"
-  }
-}

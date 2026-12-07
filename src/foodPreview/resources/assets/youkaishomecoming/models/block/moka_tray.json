@@ -1,0 +1,8 @@
+{
+  "parent": "youkaishomecoming:custom/utensil/moka_pot_tray",
+  "textures": {
+    "maker": "youkaishomecoming:block/utensil/moka_pot",
+    "tray_side": "youkaishomecoming:block/utensil/cooking_pot_tray_side",
+    "tray_top": "youkaishomecoming:block/utensil/cooking_pot_tray_top"
+  }
+}

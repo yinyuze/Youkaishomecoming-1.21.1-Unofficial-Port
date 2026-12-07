@@ -1,0 +1,12 @@
+{
+  "criteria": {
+    "flesh_warn": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "flesh_warn"
+    ]
+  ]
+}

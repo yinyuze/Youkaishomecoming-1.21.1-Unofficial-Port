@@ -1,0 +1,6 @@
+{
+  "values": [
+    "#minecraft:is_taiga",
+    {"id": "youkaishomecoming:sakura_taiga", "required": false}
+  ]
+}

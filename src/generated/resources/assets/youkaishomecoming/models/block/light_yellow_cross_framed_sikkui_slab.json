@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "youkaishomecoming:block/sikkui/light_yellow_cross_framed_sikkui",
-    "side": "youkaishomecoming:block/sikkui/light_yellow_cross_framed_sikkui",
-    "top": "youkaishomecoming:block/sikkui/light_yellow_cross_framed_sikkui"
-  }
-}

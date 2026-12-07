@@ -1,0 +1,8 @@
+{
+  "values": [
+    "#minecraft:is_forest",
+    "minecraft:plains",
+    "minecraft:sunflower_plains",
+    {"id": "#youkaishomecoming:youkai_biomes", "required": false}
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "youkaishomecoming:block/plants/soybean/wild_soybean"
+  }
+}

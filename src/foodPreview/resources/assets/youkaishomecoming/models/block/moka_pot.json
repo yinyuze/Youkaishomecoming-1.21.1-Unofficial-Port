@@ -1,0 +1,6 @@
+{
+  "parent": "youkaishomecoming:custom/utensil/moka_pot",
+  "textures": {
+    "maker": "youkaishomecoming:block/utensil/moka_pot"
+  }
+}

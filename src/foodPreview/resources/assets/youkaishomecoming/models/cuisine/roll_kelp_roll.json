@@ -1,0 +1,7 @@
+{
+  "parent": "youkaishomecoming:table/roll/hosomaki",
+  "textures": {
+    "kelp": "youkaishomecoming:block/table/roll_kelp",
+    "content": "youkaishomecoming:block/table/roll/carrot_maki"
+  }
+}

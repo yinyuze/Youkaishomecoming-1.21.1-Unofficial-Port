@@ -1,0 +1,1165 @@
+{
+  "parent": "minecraft:block/block",
+  "gui_light": "side",
+  "textures": {
+    "tex_0": "youkaishomecoming:block/basket/basket_top",
+    "tex_1": "youkaishomecoming:block/basket/basket_side",
+    "tex_2": "youkaishomecoming:block/basket/basket_parts",
+    "tex_3": "youkaishomecoming:block/basket/cucumber_stack_layer_side",
+    "tex_4": "youkaishomecoming:block/basket/cucumber_stack_layer",
+    "tex_5": "youkaishomecoming:block/basket/cucumber_placement",
+    "particle": "youkaishomecoming:block/basket/basket_top"
+  },
+  "elements": [
+    {
+      "name": "basket",
+      "from": [
+        1,
+        0.0,
+        1
+      ],
+      "to": [
+        15,
+        1.0,
+        15
+      ],
+      "rotation": {
+        "angle": 0,
+        "axis": "y",
+        "origin": [
+          8,
+          0.5,
+          8
+        ]
+      },
+      "faces": {
+        "up": {
+          "uv": [
+            1,
+            15,
+            15,
+            1
+          ],
+          "texture": "#tex_0"
+        },
+        "down": {
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ],
+          "texture": "#tex_0"
+        }
+      }
+    },
+    {
+      "name": "basket",
+      "from": [
+        0,
+        0.0,
+        0
+      ],
+      "to": [
+        15,
+        8.0,
+        1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            15,
+            8
+          ],
+          "texture": "#tex_1"
+        },
+        "south": {
+          "uv": [
+            15,
+            0,
+            0,
+            8
+          ],
+          "texture": "#tex_1"
+        },
+        "west": {
+          "uv": [
+            15,
+            0,
+            16,
+            8
+          ],
+          "texture": "#tex_1"
+        },
+        "up": {
+          "uv": [
+            15,
+            0,
+            0,
+            1
+          ],
+          "texture": "#tex_1"
+        },
+        "down": {
+          "uv": [
+            0,
+            8,
+            15,
+            9
+          ],
+          "texture": "#tex_1"
+        }
+      }
+    },
+    {
+      "name": "basket",
+      "from": [
+        1,
+        0.0,
+        15
+      ],
+      "to": [
+        16,
+        8.0,
+        16
+      ],
+      "rotation": {
+        "angle": 0,
+        "axis": "y",
+        "origin": [
+          1,
+          0.0,
+          15
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            15,
+            0,
+            0,
+            8
+          ],
+          "texture": "#tex_1"
+        },
+        "east": {
+          "uv": [
+            15,
+            0,
+            16,
+            8
+          ],
+          "texture": "#tex_1"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            15,
+            8
+          ],
+          "texture": "#tex_1"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            15,
+            1
+          ],
+          "texture": "#tex_1"
+        },
+        "down": {
+          "uv": [
+            15,
+            8,
+            0,
+            9
+          ],
+          "texture": "#tex_1"
+        }
+      }
+    },
+    {
+      "name": "basket",
+      "from": [
+        0,
+        0.0,
+        1
+      ],
+      "to": [
+        1,
+        8.0,
+        16
+      ],
+      "rotation": {
+        "angle": 0,
+        "axis": "y",
+        "origin": [
+          0,
+          0.0,
+          1
+        ]
+      },
+      "faces": {
+        "east": {
+          "uv": [
+            16,
+            0,
+            1,
+            8
+          ],
+          "texture": "#tex_2"
+        },
+        "south": {
+          "uv": [
+            16,
+            0,
+            15,
+            8
+          ],
+          "texture": "#tex_1"
+        },
+        "west": {
+          "uv": [
+            1,
+            0,
+            16,
+            8
+          ],
+          "texture": "#tex_2"
+        },
+        "up": {
+          "uv": [
+            0,
+            1,
+            15,
+            0
+          ],
+          "rotation": 90,
+          "texture": "#tex_1"
+        },
+        "down": {
+          "uv": [
+            15,
+            9,
+            0,
+            8
+          ],
+          "rotation": 270,
+          "texture": "#tex_1"
+        }
+      }
+    },
+    {
+      "name": "basket",
+      "from": [
+        15,
+        0.0,
+        0
+      ],
+      "to": [
+        16,
+        8.0,
+        15
+      ],
+      "rotation": {
+        "angle": 0,
+        "axis": "y",
+        "origin": [
+          15,
+          0.0,
+          0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            16,
+            0,
+            15,
+            8
+          ],
+          "texture": "#tex_1"
+        },
+        "east": {
+          "uv": [
+            1,
+            0,
+            16,
+            8
+          ],
+          "texture": "#tex_2"
+        },
+        "west": {
+          "uv": [
+            16,
+            0,
+            1,
+            8
+          ],
+          "texture": "#tex_2"
+        },
+        "up": {
+          "uv": [
+            15,
+            1,
+            0,
+            0
+          ],
+          "rotation": 90,
+          "texture": "#tex_1"
+        },
+        "down": {
+          "uv": [
+            0,
+            9,
+            15,
+            8
+          ],
+          "rotation": 270,
+          "texture": "#tex_1"
+        }
+      }
+    },
+    {
+      "name": "basket",
+      "from": [
+        1,
+        7.0,
+        10
+      ],
+      "to": [
+        0,
+        5.0,
+        6
+      ],
+      "rotation": {
+        "angle": 0,
+        "axis": "y",
+        "origin": [
+          1,
+          7.0,
+          12
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            11,
+            3,
+            13
+          ],
+          "texture": "#tex_2"
+        },
+        "east": {
+          "uv": [
+            4,
+            9,
+            8,
+            11
+          ],
+          "texture": "#tex_2"
+        },
+        "south": {
+          "uv": [
+            2,
+            13,
+            3,
+            15
+          ],
+          "texture": "#tex_2"
+        },
+        "west": {
+          "uv": [
+            0,
+            9,
+            4,
+            11
+          ],
+          "texture": "#tex_2"
+        },
+        "up": {
+          "uv": [
+            1,
+            15,
+            2,
+            11
+          ],
+          "texture": "#tex_2"
+        },
+        "down": {
+          "uv": [
+            0,
+            15,
+            1,
+            11
+          ],
+          "texture": "#tex_2"
+        }
+      }
+    },
+    {
+      "name": "basket",
+      "from": [
+        16,
+        7.0,
+        10
+      ],
+      "to": [
+        15,
+        5.0,
+        6
+      ],
+      "rotation": {
+        "angle": 0,
+        "axis": "y",
+        "origin": [
+          16,
+          7.0,
+          12
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            13,
+            3,
+            15
+          ],
+          "texture": "#tex_2"
+        },
+        "east": {
+          "uv": [
+            4,
+            9,
+            8,
+            11
+          ],
+          "texture": "#tex_2"
+        },
+        "south": {
+          "uv": [
+            2,
+            11,
+            3,
+            13
+          ],
+          "texture": "#tex_2"
+        },
+        "west": {
+          "uv": [
+            0,
+            9,
+            4,
+            11
+          ],
+          "texture": "#tex_2"
+        },
+        "up": {
+          "uv": [
+            1,
+            11,
+            2,
+            15
+          ],
+          "texture": "#tex_2"
+        },
+        "down": {
+          "uv": [
+            0,
+            11,
+            1,
+            15
+          ],
+          "texture": "#tex_2"
+        }
+      }
+    },
+    {
+      "name": "apple",
+      "from": [
+        1,
+        2.0,
+        1
+      ],
+      "to": [
+        15,
+        6.0,
+        15
+      ],
+      "rotation": {
+        "angle": 0,
+        "axis": "y",
+        "origin": [
+          8,
+          4.0,
+          8
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            14,
+            4
+          ],
+          "texture": "#tex_3"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            14,
+            4
+          ],
+          "texture": "#tex_3"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            14,
+            4
+          ],
+          "texture": "#tex_3"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            14,
+            4
+          ],
+          "texture": "#tex_3"
+        },
+        "up": {
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ],
+          "texture": "#tex_4"
+        }
+      }
+    },
+    {
+      "name": "cucumber",
+      "from": [
+        4.18353,
+        6.0,
+        0.9459
+      ],
+      "to": [
+        6.18353,
+        8.0,
+        12.9459
+      ],
+      "rotation": {
+        "angle": 22.5,
+        "axis": "y",
+        "origin": [
+          5.43353,
+          6.9995,
+          9.9459
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            2,
+            2
+          ],
+          "texture": "#tex_5"
+        },
+        "east": {
+          "uv": [
+            2,
+            0,
+            14,
+            2
+          ],
+          "texture": "#tex_5"
+        },
+        "south": {
+          "uv": [
+            0,
+            2,
+            2,
+            4
+          ],
+          "texture": "#tex_5"
+        },
+        "west": {
+          "uv": [
+            2,
+            2,
+            14,
+            4
+          ],
+          "texture": "#tex_5"
+        },
+        "up": {
+          "uv": [
+            2,
+            4,
+            4,
+            16
+          ],
+          "texture": "#tex_5"
+        },
+        "down": {
+          "uv": [
+            0,
+            4,
+            2,
+            16
+          ],
+          "texture": "#tex_5"
+        }
+      }
+    },
+    {
+      "name": "cucumber",
+      "from": [
+        3.68353,
+        6.9990000000000006,
+        12.9459
+      ],
+      "to": [
+        6.68353,
+        6.9990000000000006,
+        14.9459
+      ],
+      "rotation": {
+        "angle": 22.5,
+        "axis": "y",
+        "origin": [
+          5.43353,
+          6.9995,
+          9.9459
+        ]
+      },
+      "faces": {
+        "up": {
+          "uv": [
+            4,
+            4,
+            7,
+            6
+          ],
+          "texture": "#tex_5"
+        },
+        "down": {
+          "uv": [
+            4,
+            6,
+            7,
+            4
+          ],
+          "texture": "#tex_5"
+        }
+      }
+    },
+    {
+      "name": "cucumber",
+      "from": [
+        0.93353,
+        8.0,
+        9.6959
+      ],
+      "to": [
+        12.93353,
+        10.0,
+        11.6959
+      ],
+      "rotation": {
+        "angle": -22.5,
+        "axis": "y",
+        "origin": [
+          9.93353,
+          8.9995,
+          10.4459
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            0,
+            14,
+            2
+          ],
+          "texture": "#tex_5"
+        },
+        "east": {
+          "uv": [
+            0,
+            2,
+            2,
+            4
+          ],
+          "texture": "#tex_5"
+        },
+        "south": {
+          "uv": [
+            2,
+            2,
+            14,
+            4
+          ],
+          "texture": "#tex_5"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            2,
+            2
+          ],
+          "texture": "#tex_5"
+        },
+        "up": {
+          "uv": [
+            2,
+            4,
+            4,
+            16
+          ],
+          "rotation": 270,
+          "texture": "#tex_5"
+        },
+        "down": {
+          "uv": [
+            0,
+            4,
+            2,
+            16
+          ],
+          "rotation": 90,
+          "texture": "#tex_5"
+        }
+      }
+    },
+    {
+      "name": "cucumber",
+      "from": [
+        12.93353,
+        8.999,
+        9.1959
+      ],
+      "to": [
+        14.93353,
+        8.999,
+        12.1959
+      ],
+      "rotation": {
+        "angle": -22.5,
+        "axis": "y",
+        "origin": [
+          9.93353,
+          8.9995,
+          10.4459
+        ]
+      },
+      "faces": {
+        "up": {
+          "uv": [
+            4,
+            4,
+            7,
+            6
+          ],
+          "rotation": 270,
+          "texture": "#tex_5"
+        },
+        "down": {
+          "uv": [
+            4,
+            6,
+            7,
+            4
+          ],
+          "rotation": 90,
+          "texture": "#tex_5"
+        }
+      }
+    },
+    {
+      "name": "cucumber",
+      "from": [
+        2.93353,
+        8.0,
+        4.6959
+      ],
+      "to": [
+        14.93353,
+        10.0,
+        6.6959
+      ],
+      "rotation": {
+        "angle": 0,
+        "axis": "y",
+        "origin": [
+          5.93353,
+          8.9995,
+          5.9459
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            2,
+            14,
+            4
+          ],
+          "texture": "#tex_5"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            2,
+            2
+          ],
+          "texture": "#tex_5"
+        },
+        "south": {
+          "uv": [
+            2,
+            0,
+            14,
+            2
+          ],
+          "texture": "#tex_5"
+        },
+        "west": {
+          "uv": [
+            0,
+            2,
+            2,
+            4
+          ],
+          "texture": "#tex_5"
+        },
+        "up": {
+          "uv": [
+            2,
+            4,
+            4,
+            16
+          ],
+          "rotation": 90,
+          "texture": "#tex_5"
+        },
+        "down": {
+          "uv": [
+            0,
+            4,
+            2,
+            16
+          ],
+          "rotation": 270,
+          "texture": "#tex_5"
+        }
+      }
+    },
+    {
+      "name": "cucumber",
+      "from": [
+        0.93353,
+        8.999,
+        4.1959
+      ],
+      "to": [
+        2.93353,
+        8.999,
+        7.1959
+      ],
+      "rotation": {
+        "angle": 0,
+        "axis": "y",
+        "origin": [
+          5.93353,
+          8.9995,
+          5.9459
+        ]
+      },
+      "faces": {
+        "up": {
+          "uv": [
+            4,
+            4,
+            7,
+            6
+          ],
+          "rotation": 90,
+          "texture": "#tex_5"
+        },
+        "down": {
+          "uv": [
+            4,
+            6,
+            7,
+            4
+          ],
+          "rotation": 270,
+          "texture": "#tex_5"
+        }
+      }
+    },
+    {
+      "name": "cucumber",
+      "from": [
+        7.18353,
+        6.0,
+        2.9459
+      ],
+      "to": [
+        9.18353,
+        8.0,
+        14.9459
+      ],
+      "rotation": {
+        "angle": 0,
+        "axis": "y",
+        "origin": [
+          7.93353,
+          6.9995,
+          5.9459
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            2,
+            2,
+            4
+          ],
+          "texture": "#tex_5"
+        },
+        "east": {
+          "uv": [
+            2,
+            2,
+            14,
+            4
+          ],
+          "texture": "#tex_5"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            2,
+            2
+          ],
+          "texture": "#tex_5"
+        },
+        "west": {
+          "uv": [
+            2,
+            0,
+            14,
+            2
+          ],
+          "texture": "#tex_5"
+        },
+        "up": {
+          "uv": [
+            2,
+            4,
+            4,
+            16
+          ],
+          "rotation": 180,
+          "texture": "#tex_5"
+        },
+        "down": {
+          "uv": [
+            0,
+            4,
+            2,
+            16
+          ],
+          "rotation": 180,
+          "texture": "#tex_5"
+        }
+      }
+    },
+    {
+      "name": "cucumber",
+      "from": [
+        6.68353,
+        6.9990000000000006,
+        0.9459
+      ],
+      "to": [
+        9.68353,
+        6.9990000000000006,
+        2.9459
+      ],
+      "rotation": {
+        "angle": 0,
+        "axis": "y",
+        "origin": [
+          7.93353,
+          6.9995,
+          5.9459
+        ]
+      },
+      "faces": {
+        "up": {
+          "uv": [
+            4,
+            4,
+            7,
+            6
+          ],
+          "rotation": 180,
+          "texture": "#tex_5"
+        },
+        "down": {
+          "uv": [
+            4,
+            6,
+            7,
+            4
+          ],
+          "rotation": 180,
+          "texture": "#tex_5"
+        }
+      }
+    },
+    {
+      "name": "cucumber",
+      "from": [
+        10.18353,
+        6.0,
+        0.9459
+      ],
+      "to": [
+        12.18353,
+        8.0,
+        12.9459
+      ],
+      "rotation": {
+        "angle": 0,
+        "axis": "y",
+        "origin": [
+          11.43353,
+          6.9995,
+          9.9459
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            2,
+            2
+          ],
+          "texture": "#tex_5"
+        },
+        "east": {
+          "uv": [
+            2,
+            0,
+            14,
+            2
+          ],
+          "texture": "#tex_5"
+        },
+        "south": {
+          "uv": [
+            0,
+            2,
+            2,
+            4
+          ],
+          "texture": "#tex_5"
+        },
+        "west": {
+          "uv": [
+            2,
+            2,
+            14,
+            4
+          ],
+          "texture": "#tex_5"
+        },
+        "up": {
+          "uv": [
+            2,
+            4,
+            4,
+            16
+          ],
+          "texture": "#tex_5"
+        },
+        "down": {
+          "uv": [
+            0,
+            4,
+            2,
+            16
+          ],
+          "texture": "#tex_5"
+        }
+      }
+    },
+    {
+      "name": "cucumber",
+      "from": [
+        9.68353,
+        6.9990000000000006,
+        12.9459
+      ],
+      "to": [
+        12.68353,
+        6.9990000000000006,
+        14.9459
+      ],
+      "rotation": {
+        "angle": 0,
+        "axis": "y",
+        "origin": [
+          11.43353,
+          6.9995,
+          9.9459
+        ]
+      },
+      "faces": {
+        "up": {
+          "uv": [
+            4,
+            4,
+            7,
+            6
+          ],
+          "texture": "#tex_5"
+        },
+        "down": {
+          "uv": [
+            4,
+            6,
+            7,
+            4
+          ],
+          "texture": "#tex_5"
+        }
+      }
+    }
+  ]
+}

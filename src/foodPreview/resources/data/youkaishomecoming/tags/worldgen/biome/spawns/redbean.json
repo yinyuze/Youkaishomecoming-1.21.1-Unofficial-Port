@@ -1,0 +1,16 @@
+{
+  "values": [
+    "minecraft:sunflower_plains",
+    "minecraft:bamboo_jungle",
+    "minecraft:old_growth_birch_forest",
+    "minecraft:birch_forest",
+    {
+      "id": "youkaishomecoming:sakura_birch_forest",
+      "required": false
+    },
+    {
+      "id": "youkaishomecoming:animal_path",
+      "required": false
+    }
+  ]
+}

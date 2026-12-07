@@ -1,0 +1,8 @@
+{
+  "parent": "youkaishomecoming:custom/moka_kit",
+  "textures": {
+    "cup": "youkaishomecoming:block/deco/moka_cup",
+    "foamer": "youkaishomecoming:block/deco/moka_foamer",
+    "maker": "youkaishomecoming:block/deco/moka_pot"
+  }
+}

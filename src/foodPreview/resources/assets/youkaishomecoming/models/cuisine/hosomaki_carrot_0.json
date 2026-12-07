@@ -1,0 +1,6 @@
+{
+  "parent": "youkaishomecoming:table/open_hosomaki/ingredient_0",
+  "textures": {
+    "ingredient": "youkaishomecoming:block/table/ingredient/carrot"
+  }
+}

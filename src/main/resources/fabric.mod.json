@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "youkaishomecoming",
+  "version": "${version}",
+  "name": "Youkai's Homecoming",
+  "description": "Fabric port of Youkai's Homecoming for Minecraft 1.21.1.",
+  "authors": ["lcy0x1", "yinyuze"],
+  "license": "LGPL-2.1-only",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["dev.xkmc.youkaishomecoming.fabric.FabricEntrypoint"],
+    "client": ["dev.xkmc.youkaishomecoming.fabric.client.YoukaisHomecomingClient"],
+    "terrablender": ["dev.xkmc.youkaishomecoming.fabric.world.GensokyoRegion"],
+    "emi": ["dev.xkmc.youkaishomecoming.fabric.KitchenEmiPlugin"],
+    "jei_mod_plugin": ["dev.xkmc.youkaishomecoming.fabric.KitchenJeiPlugin"],
+    "little_maid_extension": ["dev.xkmc.youkaishomecoming.fabric.MaidDanmakuCompat"]
+  },
+  "mixins": [
+    "youkaishomecoming.mixins.json",
+    {"config": "youkaishomecoming.client.mixins.json", "environment": "client"}
+  ],
+  "suggests": {
+    "trinkets": ">=3.10.0"
+  },
+  "depends": {
+    "fabricloader": ">=0.19.3",
+    "fabric-api": "*",
+    "geckolib": ">=4.8.2 <5",
+    "farmersdelight": ">=1.21.1-3.2.4",
+    "minecraft": "1.21.1",
+    "java": ">=21"
+  }
+}

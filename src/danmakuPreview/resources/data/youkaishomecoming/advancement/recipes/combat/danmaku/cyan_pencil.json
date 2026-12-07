@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_cyan_pencil": {
+      "conditions": {
+        "items": [
+          {
+            "items": "youkaishomecoming:cyan_pencil"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "youkaishomecoming:danmaku/cyan_pencil"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_cyan_pencil"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "youkaishomecoming:danmaku/cyan_pencil"
+    ]
+  }
+}

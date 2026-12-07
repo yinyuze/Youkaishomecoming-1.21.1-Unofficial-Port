@@ -1,0 +1,6 @@
+{
+  "parent": "youkaishomecoming:table/sushi/base",
+  "textures": {
+    "rice": "youkaishomecoming:block/table/rice"
+  }
+}

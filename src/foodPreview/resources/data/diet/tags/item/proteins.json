@@ -1,0 +1,30 @@
+{
+  "replace": false,
+  "values": [
+    "youkaishomecoming:tamagoyaki",
+    "youkaishomecoming:tamagoyaki_slice",
+    "youkaishomecoming:nattou",
+    "youkaishomecoming:nattou_gunkan",
+    "youkaishomecoming:egg_nigiri",
+    "youkaishomecoming:egg_futomaki",
+    "youkaishomecoming:egg_futomaki_slice",
+    "youkaishomecoming:imitation_crab",
+    "youkaishomecoming:salmon_futomaki",
+    "youkaishomecoming:rainbow_futomaki",
+    "youkaishomecoming:california_roll",
+    "youkaishomecoming:salmon_futomaki_slice",
+    "youkaishomecoming:rainbow_futomaki_slice",
+    "youkaishomecoming:california_roll_slice",
+    "youkaishomecoming:tofu",
+    "youkaishomecoming:oily_bean_curd",
+    "youkaishomecoming:mapo_tofu",
+    "youkaishomecoming:rice_powder_pork",
+    "youkaishomecoming:kaguya_hime",
+    "youkaishomecoming:raw_rice_powder_pork",
+    "youkaishomecoming:raw_kaguya_hime",
+    "youkaishomecoming:pork_rice_ball",
+    "youkaishomecoming:steamed_egg_in_bamboo",
+    "youkaishomecoming:apaki",
+    "youkaishomecoming:tuscan_salmon"
+  ]
+}

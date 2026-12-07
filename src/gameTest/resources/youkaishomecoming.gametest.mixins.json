@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "dev.xkmc.youkaishomecoming.fabric.test.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "server": ["MockPlayerComponentSyncMixin"],
+  "injectors": {"defaultRequire": 1}
+}
