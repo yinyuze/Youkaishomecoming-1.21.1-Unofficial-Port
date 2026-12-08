@@ -8,7 +8,7 @@ import com.github.tartaricacid.touhoulittlemaid.entity.passive.EntityMaid;
 import com.github.tartaricacid.touhoulittlemaid.init.InitTaskData;
 import dev.xkmc.youkaishomecoming.init.data.GLModConfig;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -20,22 +20,13 @@ import org.jetbrains.annotations.Nullable;
 
 public final class MaidDanmakuTargets {
 
-    private static final String ATTACKED_TYPES_TAG = "youkaishomecoming:maid_danmaku_attacked_types";
-
     private MaidDanmakuTargets() {
     }
 
     static void recordOwnerAttack(ServerPlayer player, LivingEntity target) {
         if (isProtectedEntity(target)) return;
-        String type = BuiltInRegistries.ENTITY_TYPE.getKey(target.getType()).toString();
-        CompoundTag persistentData = player.getPersistentData();
-        // NeoForge copies PlayerPersisted to the replacement player on respawn.
-        CompoundTag playerData = persistentData.getCompound(Player.PERSISTED_NBT_TAG);
-        CompoundTag attackedTypes = playerData.getCompound(ATTACKED_TYPES_TAG);
-        if (attackedTypes.getBoolean(type)) return;
-        attackedTypes.putBoolean(type, true);
-        playerData.put(ATTACKED_TYPES_TAG, attackedTypes);
-        persistentData.put(Player.PERSISTED_NBT_TAG, playerData);
+        var type = BuiltInRegistries.ENTITY_TYPE.getKey(target.getType());
+        MaidDanmakuMemory.recordAttack(player.serverLevel(), player.getUUID(), type);
     }
 
     public static boolean canHit(@Nullable Entity owner, Entity hit) {
@@ -68,10 +59,8 @@ public final class MaidDanmakuTargets {
         }
         if (entry == null && DefaultMonsterType.getMonsterType(target) == MonsterType.HOSTILE) return true;
 
-        if (!(maid.getOwner() instanceof Player player)) return false;
-        return player.getPersistentData().get(Player.PERSISTED_NBT_TAG) instanceof CompoundTag playerData &&
-                playerData.get(ATTACKED_TYPES_TAG) instanceof CompoundTag attackedTypes &&
-                attackedTypes.getBoolean(type);
+        var owner = maid.getOwnerUUID();
+        return owner != null && maid.level() instanceof ServerLevel level && MaidDanmakuMemory.canAttack(level, owner, id);
     }
 
     private static boolean isProtectedEntity(LivingEntity target) {

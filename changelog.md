@@ -269,3 +269,13 @@
 
 ### Compatibility
 - The maid's Danmaku Battle task uses Touhou Little Maid's Danmaku Attack description and search range. Maid bullets, lasers, and spell cards respect the maid's attack list and ignore lists. Explicitly hostile entries can be hit. When an owner damages a friendly or neutral mob, all of that owner's maids permanently learn to target its entity type, subject to the attack and ignore lists. The server option `maidDanmakuAttackListOnly` restricts damage to listed types and defaults to off.
+
+
+## 4.2.19
+
+### Bug Fixes
+- Fixed a crash when right-clicking Red Velvet Cake with an item in hand while using Farmer's Delight 1.3.1.
+- Restored the rotating spell circles that Touhou characters display in combat.
+- Restored per-hit damage caps for Touhou characters. The `enableTouhouCharacterDamageCap` server setting is off by default.
+- Fixed ingredient icons spilling outside the stockpot's on-screen hint box.
+- Fixed an intermittent client startup crash when Youkai's Homecoming and Gensokyo Legacy initialize the shared projectile renderer.

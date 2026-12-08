@@ -72,7 +72,7 @@ public class YHRecipeGen {
 
 			food(pvd, YHFood.TOFU, YHFood.OILY_BEAN_CURD);
 			CuttingBoardRecipeBuilder.cuttingRecipe(Ingredient.of(YHCrops.CUCUMBER.getFruits()),
-							Ingredient.of(CommonTags.TOOLS_KNIFE), YHFood.CUCUMBER_SLICE.item, 2, 1)
+							Ingredient.of(TagRef.TOOLS_KNIVES), YHFood.CUCUMBER_SLICE.item, 2, 1)
 					.build(pvd, YHCrops.CUCUMBER.fruits.getId().withSuffix("_cutting"));
 			pvd.stonecutting(DataIngredient.items(Items.CLAY_BALL), RecipeCategory.MISC, YHItems.CLAY_SAUCER);
 			pvd.stonecutting(DataIngredient.items(Items.BAMBOO_BLOCK), RecipeCategory.MISC, YHBlocks.RACK);
@@ -234,7 +234,7 @@ public class YHRecipeGen {
 			pvd.campfire(DataIngredient.items(YHTea.GREEN.leaves.get()), RecipeCategory.MISC, YHTea.OOLONG.leaves, 0.1f, 200);
 
 			cutSave(CuttingBoardRecipeBuilder.cuttingRecipe(Ingredient.of(Items.SALMON_BUCKET),
-							Ingredient.of(CommonTags.TOOLS_KNIFE), Items.WATER_BUCKET, 1)
+							Ingredient.of(TagRef.TOOLS_KNIVES), Items.WATER_BUCKET, 1)
 					.addResult(ModItems.SALMON_SLICE.get(), 2)
 					.addResult(Items.BONE_MEAL)
 					.addResultWithChance(YHFood.ROE.item.get(), 0.5f, 1), pvd, "salmon_bucket");
@@ -1356,7 +1356,7 @@ public class YHRecipeGen {
 
 	private static void cutting(RegistrateRecipeProvider pvd, ItemEntry<?> in, ItemEntry<?> out, int count) {
 		CuttingBoardRecipeBuilder.cuttingRecipe(Ingredient.of(in),
-						Ingredient.of(CommonTags.TOOLS_KNIFE), out, count, 1)
+						Ingredient.of(TagRef.TOOLS_KNIVES), out, count, 1)
 				.build(pvd, in.getId().withSuffix("_cutting"));
 	}
 
@@ -1376,7 +1376,7 @@ public class YHRecipeGen {
 	private static void cake(RegistrateRecipeProvider pvd, CakeEntry cake) {
 		ResourceLocation cakeId = BuiltInRegistries.BLOCK.getKey(cake.block.get());
 		cutSave(CuttingBoardRecipeBuilder.cuttingRecipe(Ingredient.of(cake.block.get()),
-						Ingredient.of(CommonTags.TOOLS_KNIFE), cake.item.get(), cake.isCake ? 7 : 4),
+						Ingredient.of(TagRef.TOOLS_KNIVES), cake.item.get(), cake.isCake ? 7 : 4),
 				pvd, cakeId.getPath());
 		if (cake.isCake) {
 			unlock(pvd, new ShapelessRecipeBuilder(RecipeCategory.FOOD, cake.block.get(), 1)::unlockedBy, cake.item.get())

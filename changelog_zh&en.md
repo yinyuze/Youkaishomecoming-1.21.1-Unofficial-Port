@@ -435,3 +435,18 @@
 ### 兼容性
 - The maid's Danmaku Battle task uses Touhou Little Maid's Danmaku Attack description and search range. Maid bullets, lasers, and spell cards respect the maid's attack list and ignore lists. Explicitly hostile entries can be hit. When an owner damages a friendly or neutral mob, all of that owner's maids permanently learn to target its entity type, subject to the attack and ignore lists. The server option `maidDanmakuAttackListOnly` restricts damage to listed types and defaults to off.
 - 女仆的弹幕战模式沿用车万女仆「弹幕攻击」的说明和索敌范围。女仆的弹幕、激光和符卡遵循原版攻击名单与忽略名单。名单中明确标为敌对的类型可以被命中。主人主动打伤友好或中立生物后，其名下女仆会永久记住该实体类型，并按攻击名单与忽略名单判断能否攻击所有同类。新增服务端配置 `maidDanmakuAttackListOnly`，开启后仅允许攻击名单内的类型，默认关闭。
+
+
+## 4.2.19
+### Bug Fixes
+### 问题修复
+- Fixed a crash when right-clicking Red Velvet Cake with an item in hand while using Farmer's Delight 1.3.1.
+- 修复安装农夫乐事 1.3.1 时，手持物品右键红丝绒蛋糕导致崩溃的问题。
+- Restored the rotating spell circles that Touhou characters display in combat.
+- 恢复东方角色进入战斗时展开并旋转的法阵。
+- Restored per-hit damage caps for Touhou characters. The `enableTouhouCharacterDamageCap` server setting is off by default.
+- 修复东方角色的单次伤害上限失效。新增服务端配置「开启东方角色限伤」（`enableTouhouCharacterDamageCap`），默认关闭。
+- Fixed ingredient icons spilling outside the stockpot's on-screen hint box.
+- 修复大汤锅提示框中的食材图标超出边框的问题。
+- Fixed an intermittent client startup crash when Youkai's Homecoming and Gensokyo Legacy initialize the shared projectile renderer.
+- 修复与《东方幻想绮谈》同时安装时，共用投射物渲染器初始化偶发崩溃的问题。

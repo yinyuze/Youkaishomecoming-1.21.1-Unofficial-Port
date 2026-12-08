@@ -15,7 +15,9 @@ import dev.xkmc.danmakuapi.init.registrate.DanmakuEntities;
 import dev.xkmc.danmakuapi.init.registrate.DanmakuItems;
 import dev.xkmc.youkaishomecoming.init.GensokyoLegacy;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.behavior.BehaviorControl;
@@ -69,7 +71,7 @@ public class MaidDanmakuTask implements IRangedAttackTask {
     @Override
     public List<Pair<Integer, BehaviorControl<? super EntityMaid>>> createBrainTasks(EntityMaid maid) {
         BehaviorControl<EntityMaid> startTask = StartAttacking.create(this::canUseDanmaku, this::findTarget);
-        BehaviorControl<EntityMaid> stopTask = StopAttackingIfTargetInvalid.create(target -> !canUseDanmaku(maid) || !isWithinDanmakuRange(maid, target));
+        BehaviorControl<EntityMaid> stopTask = stopAttack(maid);
         BehaviorControl<EntityMaid> moveTask = createMoveTask();
         BehaviorControl<EntityMaid> strafeTask = new MaidAttackStrafingTask();
         BehaviorControl<EntityMaid> shootTask = new MaidDanmakuShootTask();
@@ -85,7 +87,7 @@ public class MaidDanmakuTask implements IRangedAttackTask {
     @Override
     public List<Pair<Integer, BehaviorControl<? super EntityMaid>>> createRideBrainTasks(EntityMaid maid) {
         BehaviorControl<EntityMaid> startTask = StartAttacking.create(this::canUseDanmaku, this::findTarget);
-        BehaviorControl<EntityMaid> stopTask = StopAttackingIfTargetInvalid.create(target -> !canUseDanmaku(maid) || !isWithinDanmakuRange(maid, target));
+        BehaviorControl<EntityMaid> stopTask = stopAttack(maid);
         BehaviorControl<EntityMaid> shootTask = new MaidDanmakuShootTask();
         return Lists.newArrayList(
                 Pair.of(5, startTask),
@@ -100,6 +102,17 @@ public class MaidDanmakuTask implements IRangedAttackTask {
         if (attacker != null && conditions.test(maid, attacker)) return Optional.of(attacker);
         return maid.getBrain().getMemory(MemoryModuleType.NEAREST_LIVING_ENTITIES)
                 .flatMap(mobs -> mobs.stream().filter(target -> conditions.test(maid, target)).findFirst());
+    }
+
+    private BehaviorControl<EntityMaid> stopAttack(EntityMaid maid) {
+        return StopAttackingIfTargetInvalid.create(target -> {
+            if (!canUseDanmaku(maid) || !isWithinDanmakuRange(maid, target) || !canAttack(maid, target)) return true;
+            var owner = maid.getOwnerUUID();
+            if (owner != null && maid.level() instanceof ServerLevel level) {
+                MaidDanmakuMemory.keepEngaged(level, owner, EntityType.getKey(target.getType()));
+            }
+            return false;
+        });
     }
 
     private BehaviorControl<EntityMaid> createMoveTask() {

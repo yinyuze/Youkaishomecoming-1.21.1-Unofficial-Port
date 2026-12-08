@@ -1,6 +1,7 @@
 package dev.xkmc.youkaishomecoming.content.block.food;
 
 import dev.xkmc.youkaishomecoming.content.item.food.YHFoodItem;
+import dev.xkmc.youkaishomecoming.init.data.TagRef;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
@@ -22,7 +23,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.BlockHitResult;
 import vectorwing.farmersdelight.common.Configuration;
-import vectorwing.farmersdelight.common.tag.CommonTags;
 import vectorwing.farmersdelight.common.utility.ItemUtils;
 
 import java.util.List;
@@ -62,7 +62,7 @@ public class YHCakeBlock extends CakeBlock {
 				return ItemInteractionResult.SUCCESS;
 			}
 		}
-		if (stack.is(CommonTags.TOOLS_KNIFE)) {
+		if (stack.is(TagRef.TOOLS_KNIVES)) {
 			if (!level.isClientSide()) {
 				ItemUtils.spawnItemEntity(level, food.get().getDefaultInstance(),
 						pos.getX() + 0.5, pos.getY() + 0.2, pos.getZ() + 0.5,

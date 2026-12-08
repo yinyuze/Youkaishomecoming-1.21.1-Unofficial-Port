@@ -48,6 +48,7 @@ public class GLModConfig {
         public final ModConfigSpec.DoubleValue danmakuMinPHPDamage;
         public final ModConfigSpec.DoubleValue danmakuPlayerPHPDamage;
         public final ModConfigSpec.DoubleValue danmakuHealOnHitTarget;
+        public final ModConfigSpec.BooleanValue enableTouhouCharacterDamageCap;
         public final ModConfigSpec.BooleanValue enableExtraCoolDown;
         public final ModConfigSpec.BooleanValue maidDanmakuAttackListOnly;
 
@@ -153,6 +154,9 @@ public class GLModConfig {
                         .defineInRange("danmakuPlayerPHPDamage", 0.1, 0, 1);
                 danmakuHealOnHitTarget = builder.text("When danmaku hits target, heal youkai health by percentage of max health")
                         .defineInRange("danmakuHealOnHitTarget", 0.2, 0, 1);
+                enableTouhouCharacterDamageCap = builder.text("Enable Touhou Character Damage Cap")
+                        .comment("Apply each Touhou character's per-hit damage cap and additional non-danmaku damage reduction.")
+                        .define("enableTouhouCharacterDamageCap", false);
                 enableExtraCoolDown = builder.text("Extra Damage Cooldown")
                         .comment("Enable extra damage cool down on some youkai")
                         .define("enableExtraCoolDown", true);

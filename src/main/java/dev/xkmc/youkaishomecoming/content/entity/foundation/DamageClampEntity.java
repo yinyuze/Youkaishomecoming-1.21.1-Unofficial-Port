@@ -181,9 +181,17 @@ public class DamageClampEntity extends DamageRefactorEntity {
 
 	@Override
 	protected void hurtFinal(DamageSource source, float amount) {
-		if (!Float.isFinite(amount)) return;
-		amount = clampDamage(source, amount);
-		if (amount <= 0) return;
+		if (!Float.isFinite(amount) || !hurtCall) {
+			damageContainers.peek().setNewDamage(0);
+			return;
+		}
+		if (GLModConfig.SERVER.enableTouhouCharacterDamageCap.get()) {
+			amount = clampDamage(source, amount);
+		}
+		amount = Math.max(0, amount);
+		// Absorption and NeoForge's damage event read the amount from the container.
+		damageContainers.peek().setNewDamage(amount);
+		if (amount == 0) return;
 		super.hurtFinal(source, amount);
 	}
 

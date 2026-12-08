@@ -13,8 +13,14 @@ import net.neoforged.neoforge.event.entity.ProjectileImpactEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
 public class TLMCompat {
+
+	@SubscribeEvent
+	public static void onServerTick(ServerTickEvent.Post event) {
+		MaidDanmakuMemory.prune(event.getServer());
+	}
 
 	@SubscribeEvent
 	public static void onOwnerAttack(LivingDamageEvent.Post event) {

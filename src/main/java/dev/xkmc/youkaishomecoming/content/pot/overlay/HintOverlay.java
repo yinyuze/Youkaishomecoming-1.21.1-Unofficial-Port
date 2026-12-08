@@ -59,7 +59,7 @@ public class HintOverlay implements LayeredDraw.Layer {
 			display[i] = arr[time / 15 % arr.length];
 		}
 		new ImageBox(g, (int) (w * 0.7), (int) (h * 0.5), 0)
-				.render(display, Math.min(4, n), Math.min(3, (n - 1) / 4 + 1), total - n);
+				.render(display, total - n);
 	}
 
 	@Nullable
@@ -96,10 +96,10 @@ public class HintOverlay implements LayeredDraw.Layer {
 			super(g, x0, y0, maxW);
 		}
 
-		public void render(ItemStack[] stacks, int w, int h, int extra) {
+		public void render(ItemStack[] stacks, int extra) {
 			List<ClientTooltipComponent> tooltip = new ArrayList<>();
 			tooltip.add(new ClientTextTooltip(YHLangData.CUISINE_ALLOW.get().getVisualOrderText()));
-			tooltip.add(new TileClientTooltip(new TileTooltip(List.of(stacks), List.of())));
+			tooltip.add(new TileClientTooltip(new TileTooltip(List.of(stacks), List.of()), 4));
 			if (extra > 0) {
 				tooltip.add(new ClientTextTooltip(YHLangData.CUISINE_EXTRA.get("" + extra).getVisualOrderText()));
 			}

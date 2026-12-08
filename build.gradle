@@ -16,6 +16,17 @@ repositories {
     flatDir {
         dirs 'libs'
     }
+    exclusiveContent {
+        forRepository {
+            flatDir {
+                name = 'bundledFastProjectile'
+                dirs 'libs'
+            }
+        }
+        filter {
+            includeVersion('dev.xkmc', 'fast_projectile_api', fast_projectile_api_ver)
+        }
+    }
     mavenLocal()
     mavenCentral()
     maven { // Registrate
@@ -82,7 +93,17 @@ runs {
     }
 }
 
-sourceSets.main.resources { srcDir 'src/generated/resources' }
+sourceSets.main.resources {
+    srcDir 'src/generated/resources'
+    // The port supplies fluid kettle recipes and unlocks under youkaishomecoming.
+    // Old generated item-result recipes use the same serializer and fail during reload.
+    def legacyTeas = ['black_tea', 'cornflower_tea', 'genmai_tea', 'green_tea', 'green_water',
+                      'oolong_tea', 'saidi_tea', 'sakura_honey_tea', 'tea_mocha', 'white_tea']
+    legacyTeas.each { tea ->
+        exclude "data/farmersdelight/recipe/cooking/${tea}.json"
+        exclude "data/farmersdelight/advancement/recipes/cooking/${tea}.json"
+    }
+}
 
 sourceSets.main.java {
     exclude '**/youkaishomecoming.bak.*/**'

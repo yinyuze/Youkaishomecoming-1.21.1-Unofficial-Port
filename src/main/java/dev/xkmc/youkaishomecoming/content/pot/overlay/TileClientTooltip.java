@@ -10,38 +10,44 @@ import net.neoforged.neoforge.fluids.FluidStack;
 
 import java.util.List;
 
-public record TileClientTooltip(List<ItemStack> items, List<FluidStack> fluids) implements ClientTooltipComponent {
+public record TileClientTooltip(List<ItemStack> items, List<FluidStack> fluids, int columns) implements ClientTooltipComponent {
+
+	private static final int SLOT_SIZE = 18;
+	private static final int PADDING = 2;
 
 	public TileClientTooltip(TileTooltip inv) {
-		this(inv.items(), inv.fluids());
+		this(inv, Math.max(1, (int) Math.ceil(Math.sqrt(count(inv.items(), inv.fluids())))));
 	}
 
-	private int size() {
-		return items().size() + fluids().size();
+	public TileClientTooltip(TileTooltip inv, int maxColumns) {
+		this(inv.items().stream().filter(stack -> !stack.isEmpty()).toList(),
+				inv.fluids().stream().filter(stack -> !stack.isEmpty()).toList(), maxColumns);
+	}
+
+	private static long count(List<ItemStack> items, List<FluidStack> fluids) {
+		return items.stream().filter(stack -> !stack.isEmpty()).count()
+				+ fluids.stream().filter(stack -> !stack.isEmpty()).count();
 	}
 
 	public int getHeight() {
-		return 3 * 18 + 2;
+		return ((items.size() + fluids.size() + columns - 1) / columns) * SLOT_SIZE + PADDING;
 	}
 
 	public int getWidth(Font font) {
-		return 3 * 18 + 2;
+		return Math.min(columns, items.size() + fluids.size()) * SLOT_SIZE + PADDING;
 	}
 
 	public void renderImage(Font font, int mx, int my, GuiGraphics g) {
-		int w = (int) Math.ceil(Math.sqrt(size()));
 		int n = 0;
 		for (ItemStack stack : items) {
-			if (stack.isEmpty()) continue;
-			int y = my + n / w * 18 + 1;
-			int x = mx + n % w * 18 + 1;
+			int y = my + n / columns * SLOT_SIZE + 1;
+			int x = mx + n % columns * SLOT_SIZE + 1;
 			renderSlot(font, x, y, g, stack);
 			n++;
 		}
 		for (FluidStack stack : fluids) {
-			if (stack.isEmpty()) continue;
-			int y = my + n / w * 18 + 1;
-			int x = mx + n % w * 18 + 1;
+			int y = my + n / columns * SLOT_SIZE + 1;
+			int x = mx + n % columns * SLOT_SIZE + 1;
 			if (stack.getFluid() instanceof SakeFluid sake) {
 				renderSlot(font, x, y, g, sake.type.asStack(stack.getAmount() / sake.type.amount()));
 			} else {
