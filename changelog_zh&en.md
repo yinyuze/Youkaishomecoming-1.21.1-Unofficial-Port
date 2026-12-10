@@ -450,3 +450,5 @@
 - 修复大汤锅提示框中的食材图标超出边框的问题。
 - Fixed an intermittent client startup crash when Youkai's Homecoming and Gensokyo Legacy initialize the shared projectile renderer.
 - 修复与《东方幻想绮谈》同时安装时，共用投射物渲染器初始化偶发崩溃的问题。
+- Fixed Curios compatibility so head and back slot definitions merge with other mods and data packs. Tagged accessories now respect Curios and other mods' equip restrictions.
+- 修复 Curios 兼容性问题。头饰和背饰槽位定义可与其他模组及数据包合并，带有对应标签的饰品也会遵循 Curios 和其他模组的佩戴限制。

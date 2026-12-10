@@ -279,3 +279,4 @@
 - Restored per-hit damage caps for Touhou characters. The `enableTouhouCharacterDamageCap` server setting is off by default.
 - Fixed ingredient icons spilling outside the stockpot's on-screen hint box.
 - Fixed an intermittent client startup crash when Youkai's Homecoming and Gensokyo Legacy initialize the shared projectile renderer.
+- Fixed Curios compatibility so head and back slot definitions merge with other mods and data packs. Tagged accessories now respect Curios and other mods' equip restrictions.

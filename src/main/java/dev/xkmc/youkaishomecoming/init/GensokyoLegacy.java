@@ -173,7 +173,6 @@ public class GensokyoLegacy {
             dev.xkmc.youkaishomecoming.content.pot.kettle.KettleBlockEntity::getItemHandlerCap);
         if (ModList.get().isLoaded("curios")) {
             dev.xkmc.youkaishomecoming.compat.curios.CuriosCompat.registerCapabilities(event);
-            NeoForge.EVENT_BUS.register(dev.xkmc.youkaishomecoming.compat.curios.CuriosCompat.class);
         }
     }
 
